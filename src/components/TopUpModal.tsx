@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CREDIT_PACKS, creditsToGBP, type CreditPack } from "@/config";
 
 const NGN_PACKS = [
@@ -13,12 +13,25 @@ interface Props {
   onClose: () => void;
 }
 
+function detectNigeria(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return tz.startsWith("Africa/") && new Date().getTimezoneOffset() === -60;
+  } catch {
+    return false;
+  }
+}
+
 export default function TopUpModal({ onClose }: Props) {
   const [currency, setCurrency] = useState<"GBP" | "NGN">("GBP");
   const [selected, setSelected] = useState<CreditPack>(CREDIT_PACKS[1]);
   const [selectedNgn, setSelectedNgn] = useState(NGN_PACKS[1]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (detectNigeria()) setCurrency("NGN");
+  }, []);
 
   async function handleBuy() {
     setLoading(true);

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSignInModal } from "@/context/SignInModalContext";
 
 const GBP_TO_USD = 1.25;
@@ -137,9 +137,22 @@ function FeatureValue({ value }: { value: boolean | string }) {
   return <span className="text-[10px] text-[#A8B0D8] leading-tight block text-center px-1">{value}</span>;
 }
 
+function detectNigeria(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return tz.startsWith("Africa/") && new Date().getTimezoneOffset() === -60;
+  } catch {
+    return false;
+  }
+}
+
 export default function PricingPage() {
   const [currency, setCurrency] = useState<Currency>("GBP");
   const { open: openSignIn } = useSignInModal();
+
+  useEffect(() => {
+    if (detectNigeria()) setCurrency("NGN");
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#090B1A] pb-24">
