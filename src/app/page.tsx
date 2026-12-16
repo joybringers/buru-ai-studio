@@ -463,8 +463,8 @@ export default function Home() {
       </div>
 
       {/* ── SHOWCASE GRID ──────────────────────────────────────────────── */}
-      <section className="pt-20 pb-10 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="pt-20 pb-10 px-4 md:px-6">
+        <div>
           <div className="text-center mb-10">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Showcase</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
