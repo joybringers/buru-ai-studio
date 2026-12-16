@@ -868,21 +868,45 @@ export default function Home() {
       {/* ── PRICING ────────────────────────────────────────────────────── */}
       <section className="py-16 px-4" id="pricing"
         style={{ borderTop: "1px solid #1E2140" }}>
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Pricing</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
               style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>
-              Buy credits once
+              Pay once. Create forever.
             </h2>
-            <p className="text-mist text-sm mt-2">They never expire. No monthly fees, no subscriptions.</p>
+            <p className="text-mist text-sm mt-2">Credits never expire. No subscriptions, no hidden fees.</p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-5 max-w-3xl mx-auto">
-            {CREDIT_PACKS.map((pack, i) => {
-              const isPopular = i === 1;
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Free Trial */}
+            <div className="v-card p-6 relative flex flex-col">
+              <p className="text-mist text-xs mb-2">Free Trial</p>
+              <p className="font-display font-bold text-white-hot tracking-tight text-3xl">Free</p>
+              <p className="text-edge text-xs mt-1 mb-4">no card needed</p>
+              <ul className="mb-5 space-y-2 flex-1">
+                {["50 credits, one-time", "Image generation", "Personal use only"].map((item) => (
+                  <li key={item} className="flex gap-2 items-start text-xs text-mist">
+                    <span className="text-volt font-bold flex-shrink-0 mt-px">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <button onClick={openSignIn} className="v-btn v-btn-ghost"
+                style={{ display: "block", width: "100%", textAlign: "center", cursor: "pointer" }}>
+                Start for free
+              </button>
+            </div>
+
+            {CREDIT_PACKS.map((pack) => {
+              const isPopular = pack.id === "pack-500";
+              const features: Record<string, string[]> = {
+                "pack-200":  ["Image generation", "5s video generation", "No watermarks", "Commercial (1 project)"],
+                "pack-500":  ["Image generation", "5s & 10s pro video", "Voice & audio tools", "Commercial (unlimited)"],
+                "pack-1500": ["Image generation", "5s & 10s pro video", "Voice clone", "Full commercial + licensing"],
+              };
               return (
-                <div key={pack.id} className="v-card p-7 relative"
+                <div key={pack.id} className="v-card p-6 relative flex flex-col"
                   style={isPopular ? {
                     border: "1px solid rgba(106,76,255,.5)",
                     boxShadow: "0 0 0 1px rgba(106,76,255,.12), 0 20px 60px rgba(106,76,255,.12)",
@@ -895,21 +919,25 @@ export default function Home() {
                   )}
                   <p className="text-mist text-xs mb-2">{pack.label}</p>
                   <p className="font-display font-bold text-white-hot tracking-tight text-3xl">
-                    £{pack.priceGBP.toFixed(2)}
+                    £{pack.priceGBP.toFixed(0)}
                   </p>
-                  <ul className="mt-4 mb-5 space-y-2">
-                    {[`${pack.credits} credits`, `~${Math.floor(pack.credits / 3)} quick images`, "Credits never expire"].map((item) => (
-                      <li key={item} className="flex gap-2 items-center text-xs text-mist">
-                        <span className="text-volt font-bold flex-shrink-0">✓</span>
+                  <p className="text-edge text-xs mt-1 mb-4">{pack.credits} credits</p>
+                  <ul className="mb-5 space-y-2 flex-1">
+                    {(features[pack.id] ?? []).map((item) => (
+                      <li key={item} className="flex gap-2 items-start text-xs text-mist">
+                        <span className="text-volt font-bold flex-shrink-0 mt-px">✓</span>
                         {item}
                       </li>
                     ))}
+                    <li className="flex gap-2 items-start text-xs text-mist">
+                      <span className="text-volt font-bold flex-shrink-0 mt-px">✓</span>
+                      Credits never expire
+                    </li>
                   </ul>
-                  <button
-                    onClick={openSignIn}
+                  <button onClick={openSignIn}
                     className={isPopular ? "v-btn v-btn-primary" : "v-btn v-btn-ghost"}
                     style={{ display: "block", width: "100%", textAlign: "center", cursor: "pointer" }}>
-                    Get started
+                    {isPopular ? "Get Film Pack" : `Get ${pack.label}`}
                   </button>
                 </div>
               );

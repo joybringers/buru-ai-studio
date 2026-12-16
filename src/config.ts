@@ -149,7 +149,7 @@ export interface CreditPack {
 }
 
 export const CREDIT_PACKS: CreditPack[] = [
-  { id: "pack-50",  label: "Starter", credits: 50,  priceGBP: 1.50 },
-  { id: "pack-200", label: "Creator", credits: 200, priceGBP: 5.00 },
-  { id: "pack-500", label: "Studio",  credits: 500, priceGBP: 11.00 },
+  { id: "pack-200",  label: "Maker",     credits: 200,  priceGBP: 5.00  },
+  { id: "pack-500",  label: "Film Pack", credits: 500,  priceGBP: 11.00 },
+  { id: "pack-1500", label: "Studio",    credits: 1500, priceGBP: 30.00 },
 ];
