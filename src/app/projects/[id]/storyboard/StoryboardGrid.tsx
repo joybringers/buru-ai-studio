@@ -155,7 +155,7 @@ export default function StoryboardGrid({
           <button onClick={generate} disabled={generating || !hasScript}
             title={!hasScript ? "Write your script first" : ""}
             className="text-xs bg-[#2F6BFF] hover:bg-[#2459E0] disabled:opacity-40 text-white px-4 py-1.5 rounded-lg transition-colors">
-            {generating ? "Generating…" : "✨ Generate shots"}
+            {generating ? "Generating…" : "Generate shots"}
           </button>
         </div>
       </div>

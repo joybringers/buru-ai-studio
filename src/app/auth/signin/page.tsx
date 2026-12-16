@@ -183,7 +183,7 @@ export default function SignInPage() {
                     color: "#F2F6FF",
                   } : { color: "#4A5280" }}
                 >
-                  {t === "email" ? "Email" : "📱 Mobile (NG)"}
+                  {t === "email" ? "Email" : "Mobile (NG)"}
                 </button>
               ))}
             </div>

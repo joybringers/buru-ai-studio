@@ -430,7 +430,7 @@ export default function StudioPage() {
                       Enhancing…
                     </>
                   ) : (
-                    <>✦ Enhance</>
+                    <>Enhance</>
                   )}
                 </button>
               )}

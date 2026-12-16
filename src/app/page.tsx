@@ -45,9 +45,9 @@ const FEATURE_TABS = [
     sub: "AI writes your script, plans every shot, and exports a shareable client review link — all in one project.",
     cards: [
       { icon: "✍", title: "AI Script Writer",  desc: "One idea becomes a full shooting script in seconds." },
-      { icon: "🎬", title: "Shot Storyboard",   desc: "Auto-generate visual boards from your scenes." },
-      { icon: "📖", title: "Film Bible",         desc: "Characters, world, tone — all organized in one place." },
-      { icon: "🔗", title: "Client Review",      desc: "Share a secure review link. No account needed for clients." },
+      { icon: "▣", title: "Shot Storyboard",   desc: "Auto-generate visual boards from your scenes." },
+      { icon: "≡", title: "Film Bible",         desc: "Characters, world, tone — all organized in one place." },
+      { icon: "○", title: "Client Review",      desc: "Share a secure review link. No account needed for clients." },
     ],
     cta: { label: "Start a film →", href: "/projects" },
   },
@@ -61,8 +61,8 @@ const FEATURE_TABS = [
     cards: [
       { icon: "▶", title: "Text to Video",   desc: "Describe a scene. Get a 5-second cinematic clip." },
       { icon: "⬛", title: "Image to Video", desc: "Animate any photo into a smooth, motion clip." },
-      { icon: "⚡", title: "10s Pro Video",  desc: "Longer, higher-quality video with Kling Pro." },
-      { icon: "🎥", title: "Camera Control", desc: "Zoom, pan, dolly — direct the virtual camera." },
+      { icon: "↯", title: "10s Pro Video",  desc: "Longer, higher-quality video with Kling Pro." },
+      { icon: "◈", title: "Camera Control", desc: "Zoom, pan, dolly — direct the virtual camera." },
     ],
     cta: { label: "Generate video →", href: "/studio" },
   },
@@ -90,7 +90,7 @@ const FEATURE_TABS = [
     sub: "Voiceovers, cloned voices, lip sync, and original scores. Everything your film's soundtrack needs.",
     cards: [
       { icon: "◎", title: "AI Voiceover",  desc: "50+ voices. Paste your script, get the read." },
-      { icon: "🎙", title: "Voice Clone",  desc: "Clone any voice from a 10-second sample." },
+      { icon: "●", title: "Voice Clone",  desc: "Clone any voice from a 10-second sample." },
       { icon: "◉", title: "Lip Sync",      desc: "Match any audio track to a talking-head video." },
       { icon: "♪", title: "AI Music",      desc: "30-second original scores from a text description." },
     ],

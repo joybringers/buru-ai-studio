@@ -179,7 +179,7 @@ export default function SignInModal() {
                   style={tab === t
                     ? { background: "linear-gradient(100deg, #6A4CFF, #2F6BFF)", color: "#F2F6FF" }
                     : { color: "#4A5280" }}>
-                  {t === "email" ? "Email" : "📱 Mobile (NG)"}
+                  {t === "email" ? "Email" : "Mobile (NG)"}
                 </button>
               ))}
             </div>

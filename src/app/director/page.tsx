@@ -5,12 +5,12 @@ import { useSession } from "next-auth/react";
 import { useSignInModal } from "@/context/SignInModalContext";
 
 const QUICK_STARTS = [
-  { label: "Short horror film", icon: "👁", concept: "A psychological horror short film about a woman who discovers her reflection has started moving on its own" },
-  { label: "Music video", icon: "🎵", concept: "A neon-lit music video following a dancer performing through the streets of a futuristic city at night" },
-  { label: "Product ad", icon: "✨", concept: "A luxury product advertisement for a premium perfume bottle, shot with cinematic lighting and slow motion" },
-  { label: "Sci-fi trailer", icon: "🚀", concept: "An epic sci-fi film trailer about humanity's first contact with an alien civilisation on a distant moon" },
-  { label: "Wedding film", icon: "💍", concept: "A romantic wedding short film capturing intimate moments, golden hour portraits and emotional first looks" },
-  { label: "Brand story", icon: "🎬", concept: "A cinematic brand story about a startup founder who turned a simple idea into a global movement" },
+  { label: "Short horror film", icon: "○", concept: "A psychological horror short film about a woman who discovers her reflection has started moving on its own" },
+  { label: "Music video", icon: "♪", concept: "A neon-lit music video following a dancer performing through the streets of a futuristic city at night" },
+  { label: "Product ad", icon: "✦", concept: "A luxury product advertisement for a premium perfume bottle, shot with cinematic lighting and slow motion" },
+  { label: "Sci-fi trailer", icon: "↗", concept: "An epic sci-fi film trailer about humanity's first contact with an alien civilisation on a distant moon" },
+  { label: "Wedding film", icon: "◇", concept: "A romantic wedding short film capturing intimate moments, golden hour portraits and emotional first looks" },
+  { label: "Brand story", icon: "▣", concept: "A cinematic brand story about a startup founder who turned a simple idea into a global movement" },
 ];
 
 export default function DirectorPage() {
