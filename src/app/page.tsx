@@ -579,8 +579,8 @@ export default function Home() {
       </section>
 
       {/* ── FEATURE TABS ───────────────────────────────────────────────── */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-16 px-6">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">What you can make</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
@@ -685,8 +685,8 @@ export default function Home() {
       </section>
 
       {/* ── TOOLS STRIP ────────────────────────────────────────────────── */}
-      <section className="pb-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <section className="pb-16 px-6">
+        <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-4">
             Edit &amp; transform
           </p>
@@ -710,8 +710,8 @@ export default function Home() {
       </section>
 
       {/* ── HOW IT WORKS ───────────────────────────────────────────────── */}
-      <section className="py-16 px-4" style={{ borderTop: "1px solid #1E2140", borderBottom: "1px solid #1E2140" }}>
-        <div className="max-w-4xl mx-auto">
+      <section className="py-16 px-6" style={{ borderTop: "1px solid #1E2140", borderBottom: "1px solid #1E2140" }}>
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">How it works</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
@@ -737,8 +737,8 @@ export default function Home() {
       </section>
 
       {/* ── MODELS ─────────────────────────────────────────────────────── */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto space-y-8">
+      <section className="py-16 px-6">
+        <div className="max-w-7xl mx-auto space-y-8">
           <div className="text-center">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">AI Models</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
@@ -827,7 +827,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
-      <section className="py-16 px-4" style={{ borderTop: "1px solid #1E2140" }}>
+      <section className="py-16 px-6" style={{ borderTop: "1px solid #1E2140" }}>
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">FAQ</p>
@@ -866,9 +866,9 @@ export default function Home() {
       </section>
 
       {/* ── PRICING ────────────────────────────────────────────────────── */}
-      <section className="py-16 px-4" id="pricing"
+      <section className="py-16 px-6" id="pricing"
         style={{ borderTop: "1px solid #1E2140" }}>
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Pricing</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
@@ -951,8 +951,8 @@ export default function Home() {
       </section>
 
       {/* ── FINAL CTA ──────────────────────────────────────────────────── */}
-      <section className="pt-0 pb-10 px-4">
-        <div className="max-w-4xl mx-auto">
+      <section className="pt-0 pb-10 px-6">
+        <div className="max-w-5xl mx-auto">
           <div className="v-card relative overflow-hidden text-center py-20 px-8"
             style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(106,76,255,.2) 0%, #121530 65%)" }}>
             {/* Top gradient rule */}
