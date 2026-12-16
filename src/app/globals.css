@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevent horizontal scrollbar from breakout / full-bleed sections */
+html { overflow-x: hidden; }
+
 /* ── Voltage: tokens, components and motion ─────────────────── */
 
 /* Needed so the prompt-bar border can rotate. */
