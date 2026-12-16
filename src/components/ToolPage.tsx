@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { TOOL_CREDITS } from "@/config";
 
@@ -33,6 +33,11 @@ export interface ToolPageConfig {
   secondaryPromptPlaceholder?: string;
   /** Extra dropdown below prompt */
   selectField?: { label: string; name: string; options: { value: string; label: string }[] };
+  /** Language/group filter that narrows the selectField options (not sent to API) */
+  filterSelectField?: {
+    label: string;
+    options: Array<{ value: string; label: string; voices: string[] }>;
+  };
   badge?: string;
   /** Requires user to confirm they have consent to clone the voice (FR-RSP-05) */
   requiresConsent?: boolean;
@@ -136,8 +141,24 @@ export default function ToolPage({ config }: { config: ToolPageConfig }) {
   const [prompt, setPrompt] = useState("");
   const [secondaryPrompt, setSecondaryPrompt] = useState("");
   const [strength, setStrength] = useState(0.75);
+  const [filterValue, setFilterValue] = useState(config.filterSelectField?.options[0]?.value ?? "");
   const [selectValue, setSelectValue] = useState(config.selectField?.options[0]?.value ?? "");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Derive voice options filtered by language (if filterSelectField is configured)
+  const filteredSelectOptions = config.filterSelectField
+    ? (config.selectField?.options.filter(opt =>
+        config.filterSelectField!.options.find(f => f.value === filterValue)?.voices.includes(opt.value)
+      ) ?? [])
+    : config.selectField?.options ?? [];
+
+  // Auto-reset voice when language changes
+  useEffect(() => {
+    if (config.filterSelectField && filteredSelectOptions.length > 0) {
+      setSelectValue(filteredSelectOptions[0].value);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterValue]);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -330,6 +351,24 @@ export default function ToolPage({ config }: { config: ToolPageConfig }) {
               </div>
             )}
 
+            {config.filterSelectField && (
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">
+                  {config.filterSelectField.label}
+                </p>
+                <select
+                  value={filterValue}
+                  onChange={(e) => setFilterValue(e.target.value)}
+                  disabled={isProcessing}
+                  className="w-full rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-100 p-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50"
+                >
+                  {config.filterSelectField.options.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             {config.selectField && (
               <div className="space-y-1.5">
                 <p className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">
@@ -341,7 +380,7 @@ export default function ToolPage({ config }: { config: ToolPageConfig }) {
                   disabled={isProcessing}
                   className="w-full rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-100 p-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50"
                 >
-                  {config.selectField.options.map((opt) => (
+                  {filteredSelectOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>{opt.label}</option>
                   ))}
                 </select>
