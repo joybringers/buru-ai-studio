@@ -8,6 +8,7 @@ import { CREDIT_PACKS, MODELS, creditsToGBP } from "@/config";
 import RefCapture from "@/components/RefCapture";
 import { useSignInModal } from "@/context/SignInModalContext";
 import { useSession } from "next-auth/react";
+import { REEL_ITEMS } from "@/data/reel-items";
 
 const MODES = [
   { id: "film",  label: "Film",  href: "/projects" },
@@ -140,25 +141,6 @@ const FAQ_ITEMS = [
   },
 ];
 
-const REEL_ITEMS = [
-  { label: "Portrait Film",        model: "Kling Pro 2.0",  src: "/previews/v1.mp4",             bg: "linear-gradient(135deg, #1a0533 0%, #4f1d96 50%, #6A4CFF 100%)" },
-  { label: "Cinematic Scene",      model: "Kling v1.6",     src: "/previews/buru2.mp4",          bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0d9488 100%)" },
-  { label: "AI Portrait",          model: "FLUX 1.1 Pro",   src: "/previews/2e.jpg",             bg: "linear-gradient(135deg, #1c1917 0%, #92400e 50%, #ca8a04 100%)" },
-  { label: "Director Scene",       model: "AI Director",    src: "/previews/cinematic-scene.mp4",bg: "linear-gradient(135deg, #030712 0%, #1e3a8a 50%, #38bdf8 100%)" },
-  { label: "Luxury Short",         model: "Kling Pro 2.0",  src: "/previews/buru22.mp4",         bg: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #818cf8 100%)" },
-  { label: "Family Story",         model: "Kling v1.6",     src: "/previews/v2.mp4",             bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2F6BFF 100%)" },
-  { label: "Brand Story",          model: "Kling Pro 2.0",  src: "/previews/buruai1.mp4",        bg: "linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #A88FFF 100%)" },
-  { label: "Product Shot",         model: "FLUX 1.1 Pro",   src: "/previews/3e.jpg",             bg: "linear-gradient(135deg, #1c1917 0%, #78350f 50%, #ca8a04 100%)" },
-  { label: "Cinematic Short",      model: "Kling Pro 2.0",  src: "/previews/v3.mp4",             bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0d9488 100%)" },
-  { label: "Creative Film",        model: "AI Director",    src: "/previews/buruai2.mp4",        bg: "linear-gradient(135deg, #030712 0%, #312e81 50%, #4f46e5 100%)" },
-  { label: "Golden Hour",          model: "FLUX 1.1 Pro",   src: "/previews/4e.jpg",             bg: "linear-gradient(135deg, #1c1917 0%, #92400e 50%, #ca8a04 100%)" },
-  { label: "Visual Story",         model: "Kling Pro 2.0",  src: "/previews/buruai4.mp4",        bg: "linear-gradient(135deg, #1a0533 0%, #6d1a56 50%, #be185d 100%)" },
-  { label: "Close-up Scene",       model: "Kling v1.6",     src: "/previews/v4.mp4",             bg: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #818cf8 100%)" },
-  { label: "Cinematic Reel",       model: "Kling v1.6",     src: "/previews/buruaivid2.mp4",     bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #10b981 100%)" },
-  { label: "Portrait Scene",       model: "Kling Pro 2.0",  src: "/previews/buruaivid3.mp4",     bg: "linear-gradient(135deg, #030712 0%, #1e3a8a 50%, #2F6BFF 100%)" },
-  { label: "Film Scene",           model: "Kling Pro 2.0",  src: "/previews/buruai.mp4",         bg: "linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #A88FFF 100%)" },
-  { label: "Creative Scene",       model: "AI Director",    src: "/previews/buruaivid6.mp4",     bg: "linear-gradient(135deg, #1a0533 0%, #4f1d96 50%, #6A4CFF 100%)" },
-] as const;
 
 const MARQUEE_ROW_1 = [
   "Kling Pro 2.0", "FLUX 1.1 Pro", "Ideogram 2.0", "Stable Video",
@@ -452,6 +434,27 @@ export default function Home() {
           <p className="text-xs text-edge tracking-widest uppercase">
             50 free credits on sign up · No credit card needed
           </p>
+        </div>
+
+        {/* Hero reel strip — peeks above the bottom fade */}
+        <div className="absolute bottom-24 left-0 right-0 overflow-hidden pointer-events-none" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
+          <div className="flex gap-3 w-max" style={{ animation: "marquee-left 40s linear infinite" }}>
+            {[...REEL_ITEMS, ...REEL_ITEMS].map((item, i) => (
+              <div key={i} className="relative shrink-0 rounded-lg overflow-hidden"
+                style={{ width: 160, height: 100, background: item.bg, opacity: 0.65 }}>
+                {item.src.match(/\.(mp4|webm|mov)$/i) ? (
+                  <video src={item.src} autoPlay muted loop playsInline
+                    className="absolute inset-0 w-full h-full object-cover" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.src} alt={item.label}
+                    className="absolute inset-0 w-full h-full object-cover" />
+                )}
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(9,11,26,.55), transparent)" }} />
+                <p className="absolute bottom-1.5 left-2 right-2 text-white text-[9px] font-medium truncate">{item.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom fade */}

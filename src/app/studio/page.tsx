@@ -13,6 +13,7 @@ import {
 } from "@/config";
 import { BLOCKED_TERMS } from "@/data/fake";
 import { PROMPT_SUGGESTIONS } from "@/data/prompt-suggestions";
+import { REEL_ITEMS } from "@/data/reel-items";
 import { useUser } from "@/context/UserContext";
 import { useSignInModal } from "@/context/SignInModalContext";
 
@@ -844,32 +845,65 @@ export default function StudioPage() {
 
           {/* Idle empty */}
           {phase === "idle" && !previewItem && (!isI2V || !localImagePreview) && !resultUrl && (
-            <div className="h-full min-h-[400px] rounded-2xl border border-zinc-800 bg-zinc-900/30 flex flex-col items-center justify-center gap-4 p-8">
+            <div className="h-full min-h-[400px] rounded-2xl border border-zinc-800 bg-zinc-900/30 overflow-hidden flex flex-col">
               {errorMsg ? (
-                <div className="text-center space-y-2">
+                <div className="flex-1 flex flex-col items-center justify-center gap-3 p-8">
                   <p className="text-sm text-red-400">{errorMsg}</p>
                   <button onClick={handleStartOver} className="text-xs text-zinc-500 hover:text-zinc-300 underline">Try again</button>
                 </div>
-              ) : (
-                <>
+              ) : isI2V ? (
+                <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8">
                   <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    {isI2V ? (
-                      <svg className="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                      </svg>
-                    ) : (
-                      <svg className="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-                      </svg>
-                    )}
+                    <svg className="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                    </svg>
                   </div>
                   <div className="text-center space-y-1">
-                    <p className="text-sm text-zinc-400">
-                      {isI2V ? "Upload an image to animate it" : "Your creation will appear here"}
-                    </p>
-                    <p className="text-xs text-zinc-600">
-                      {isI2V ? "Pick a model on the left, upload your image, then hit Animate" : "Write a prompt and hit generate"}
-                    </p>
+                    <p className="text-sm text-zinc-400">Upload an image to animate it</p>
+                    <p className="text-xs text-zinc-600">Pick a model on the left, upload your image, then hit Animate</p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* Inspiration reel header */}
+                  <div className="px-4 pt-4 pb-2 flex items-center justify-between shrink-0">
+                    <p className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">Inspiration</p>
+                    <p className="text-xs text-zinc-700">Click any clip to use its prompt</p>
+                  </div>
+
+                  {/* Scrollable inspiration grid */}
+                  <div className="flex-1 overflow-y-auto px-3 pb-3">
+                    <div className="grid grid-cols-2 gap-2">
+                      {REEL_ITEMS.map((item, i) => (
+                        <button
+                          key={i}
+                          onClick={() => setPrompt(item.prompt)}
+                          className="relative rounded-xl overflow-hidden text-left group transition-all hover:ring-2 hover:ring-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          style={{ aspectRatio: "16/9", background: item.bg }}
+                        >
+                          {item.src.match(/\.(mp4|webm|mov)$/i) ? (
+                            <video src={item.src} autoPlay muted loop playsInline
+                              className="absolute inset-0 w-full h-full object-cover" />
+                          ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={item.src} alt={item.label}
+                              className="absolute inset-0 w-full h-full object-cover" />
+                          )}
+                          {/* Overlay */}
+                          <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%)" }} />
+                          {/* Labels */}
+                          <div className="absolute bottom-0 left-0 right-0 px-2 py-1.5">
+                            <p className="text-white text-[11px] font-semibold leading-tight truncate">{item.label}</p>
+                            <p className="text-[10px] leading-tight" style={{ color: "rgba(255,255,255,0.45)" }}>{item.model}</p>
+                          </div>
+                          {/* Use prompt chip */}
+                          <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-indigo-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                            Use
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </>
               )}
