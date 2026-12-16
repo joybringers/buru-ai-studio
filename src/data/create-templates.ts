@@ -53,7 +53,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "What's your brand story?",
         placeholder: "e.g. A founder who started in a garage and now ships worldwide — driven by craftsmanship and community",
-        maxLength: 300,
+        maxLength: 5000,
         required: true,
       },
       {
@@ -107,7 +107,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "What product are you showcasing?",
         placeholder: "e.g. Matte black travel flask, ceramic skincare serum",
-        maxLength: 100,
+        maxLength: 1000,
         required: true,
       },
       {
@@ -115,7 +115,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "What makes it special?",
         placeholder: "e.g. Double-walled insulation, keeps drinks cold for 24 hours, minimalist design",
-        maxLength: 200,
+        maxLength: 5000,
         required: false,
       },
       {
@@ -156,7 +156,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "What's your message?",
         placeholder: "e.g. Launching our new summer collection — confident, stylish people on a city rooftop at golden hour",
-        maxLength: 250,
+        maxLength: 5000,
         required: true,
       },
       {
@@ -209,7 +209,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "What product or service?",
         placeholder: "e.g. Protein powder, language learning app, skin serum",
-        maxLength: 100,
+        maxLength: 1000,
         required: true,
       },
       {
@@ -217,7 +217,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "Key benefit to highlight",
         placeholder: "e.g. Lost 5kg in 30 days, speaks Spanish in 3 months",
-        maxLength: 150,
+        maxLength: 1000,
         required: false,
       },
       {
@@ -258,7 +258,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "Describe your scene",
         placeholder: "e.g. A lone astronaut walks across a glowing red Mars surface at dawn, stars fading, dust swirling in the wind",
-        maxLength: 400,
+        maxLength: 5000,
         required: true,
       },
       {
@@ -298,7 +298,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "What do you want to create?",
         placeholder: "e.g. A neon-lit ramen bar in Tokyo at midnight, rain-slicked streets reflecting purple and teal lights, a lone customer inside",
-        maxLength: 400,
+        maxLength: 5000,
         required: true,
       },
       {
@@ -338,7 +338,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "What product?",
         placeholder: "e.g. Glass perfume bottle, leather wallet, protein shake",
-        maxLength: 100,
+        maxLength: 1000,
         required: true,
       },
       {
@@ -391,7 +391,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "Main text or headline",
         placeholder: 'e.g. "SUMMER SALE", "THE FUTURE IS NOW", artist/event name',
-        maxLength: 80,
+        maxLength: 500,
         required: true,
       },
       {
@@ -399,7 +399,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "What's it for? (optional)",
         placeholder: "e.g. Music festival, fashion drop, motivational print",
-        maxLength: 100,
+        maxLength: 1000,
         required: false,
       },
       {
@@ -440,7 +440,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "text",
         label: "What's your brand or business?",
         placeholder: "e.g. Artisan coffee roastery, sustainable activewear brand",
-        maxLength: 100,
+        maxLength: 1000,
         required: true,
       },
       {
@@ -448,7 +448,7 @@ export const TEMPLATES: CreateTemplate[] = [
         type: "textarea",
         label: "What should it show?",
         placeholder: "e.g. Early morning ritual — a barista pouring latte art, steam rising, golden morning light",
-        maxLength: 250,
+        maxLength: 5000,
         required: false,
       },
       {
