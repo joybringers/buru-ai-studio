@@ -74,12 +74,13 @@ export default function DirectorPage() {
               onChange={(e) => setConcept(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void handleDirect(concept); } }}
               placeholder="Describe your video concept... e.g. A cinematic short film about a lighthouse keeper who discovers a mysterious signal from the deep sea"
-              rows={3}
+              rows={6}
+              maxLength={10000}
               disabled={loading}
               className="w-full bg-transparent text-[#F2F6FF] placeholder-[#4A5280] px-5 pt-4 pb-3 text-sm resize-none focus:outline-none disabled:opacity-60"
             />
             <div className="flex items-center justify-between px-4 pb-3">
-              <span className="text-xs text-[#4A5280]">{concept.length}/500</span>
+              <span className="text-xs text-[#4A5280]">{concept.length}/10,000</span>
               <button
                 onClick={() => void handleDirect(concept)}
                 disabled={loading || !concept.trim()}
