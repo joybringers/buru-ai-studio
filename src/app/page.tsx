@@ -153,6 +153,24 @@ const MARQUEE_ROW_2 = [
   "Voice Clone", "Cinematic Grade", "AI Narration", "Film Export",
 ];
 
+const TAB_CARD_PREVIEWS: Record<string, string[]> = {
+  film:  ["/previews/v2.mp4",           "/previews/buruaivid2.mp4",      "/previews/buru22.mp4",          "/previews/890.mp4"],
+  video: ["/previews/buruai2.mp4",      "/previews/v4.mp4",               "/previews/907.mp4",             "/previews/986.mp4"],
+  image: ["/previews/2e.jpg",           "/previews/4e.jpg",               "/previews/3e.jpg",              "/previews/buruai4.mp4"],
+  audio: ["/previews/buruai1.mp4",      "/previews/buruaivid3.mp4",       "/previews/horo.mp4",            "/previews/buruiaw.mp4"],
+  tools: ["/previews/cinematic-scene.mp4", "/previews/burtu.mp4",         "/previews/buru2.mp4",           "/previews/87.mp4"],
+};
+
+const MODEL_PREVIEWS: Record<string, string> = {
+  "minimax-video":   "/previews/buru2.mp4",
+  "kling-t2v":       "/previews/cinematic-scene.mp4",
+  "kling-t2v-pro":   "/previews/buruai2.mp4",
+  "flux-schnell":    "/previews/4e.jpg",
+  "flux-dev":        "/previews/3e.jpg",
+  "flux-pro":        "/previews/2e.jpg",
+  "nano-banana-pro": "/previews/buruai4.mp4",
+};
+
 
 function MarqueeStrip({ items, direction }: { items: string[]; direction: "left" | "right" }) {
   const doubled = [...items, ...items];
@@ -619,27 +637,47 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                {tab.cards.map((card) => (
-                  <Link
-                    key={card.title}
-                    href={tab.cta.href}
-                    className="v-card flex flex-col gap-3 group"
-                    style={{ textDecoration: "none" }}
-                  >
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                      style={{ background: tab.accentBg, color: tab.accent, border: `1px solid ${tab.accent}33` }}>
-                      {card.icon}
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-display font-semibold text-white-hot text-sm mb-1">{card.title}</p>
-                      <p className="text-mist text-xs leading-relaxed">{card.desc}</p>
-                    </div>
-                    <span className="text-xs transition-colors mt-auto"
-                      style={{ color: tab.accent, opacity: 0.7 }}>
-                      Try it →
-                    </span>
-                  </Link>
-                ))}
+                {tab.cards.map((card, ci) => {
+                  const preview = TAB_CARD_PREVIEWS[tab.id]?.[ci];
+                  const isVid = preview && /\.(mp4|webm|mov)$/i.test(preview);
+                  return (
+                    <Link
+                      key={card.title}
+                      href={tab.cta.href}
+                      className="v-card group overflow-hidden !p-0"
+                      style={{ textDecoration: "none" }}
+                    >
+                      {preview && (
+                        <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
+                          {isVid ? (
+                            <video src={preview} autoPlay muted loop playsInline
+                              className="absolute inset-0 w-full h-full object-cover" />
+                          ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={preview} alt={card.title}
+                              className="absolute inset-0 w-full h-full object-cover" />
+                          )}
+                          <div className="absolute inset-0"
+                            style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(13,15,32,.8) 100%)" }} />
+                        </div>
+                      )}
+                      <div className="flex flex-col gap-3 p-4 flex-1">
+                        <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
+                          style={{ background: tab.accentBg, color: tab.accent, border: `1px solid ${tab.accent}33` }}>
+                          {card.icon}
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-display font-semibold text-white-hot text-sm mb-1">{card.title}</p>
+                          <p className="text-mist text-xs leading-relaxed">{card.desc}</p>
+                        </div>
+                        <span className="text-xs transition-colors mt-auto"
+                          style={{ color: tab.accent, opacity: 0.7 }}>
+                          Try it →
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -711,45 +749,78 @@ export default function Home() {
 
           <div className="space-y-3">
             <p className="text-xs font-bold text-edge uppercase tracking-[0.15em]">Text to Video</p>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {VIDEO_MODELS.map((m) => (
-                <div key={m.id} className="v-card flex items-center justify-between gap-4">
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-white-hot text-sm">{m.name}</p>
-                    <p className="text-mist text-xs mt-0.5">{m.description}</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {VIDEO_MODELS.map((m) => {
+                const preview = MODEL_PREVIEWS[m.id];
+                return (
+                  <div key={m.id} className="v-card overflow-hidden !p-0 flex flex-col">
+                    {preview && (
+                      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
+                        <video src={preview} autoPlay muted loop playsInline
+                          className="absolute inset-0 w-full h-full object-cover" />
+                        <div className="absolute inset-0"
+                          style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(13,15,32,.85) 100%)" }} />
+                      </div>
+                    )}
+                    <div className="p-4 flex items-center justify-between gap-4 flex-1">
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-white-hot text-sm">{m.name}</p>
+                        <p className="text-mist text-xs mt-0.5">{m.description}</p>
+                      </div>
+                      <div className="text-right flex-shrink-0 space-y-1.5">
+                        <p className="font-bold text-white-hot text-sm">{m.credits} cr</p>
+                        <p className="text-edge text-xs">{creditsToGBP(m.credits)}</p>
+                        <Link href={`/studio?model=${m.id}`}
+                          className="block text-xs font-semibold px-2.5 py-1 rounded-lg transition-all"
+                          style={{ background: "rgba(106,76,255,.15)", color: "#A88FFF", border: "1px solid rgba(106,76,255,.25)", textDecoration: "none" }}>
+                          Create →
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-right flex-shrink-0 space-y-1.5">
-                    <p className="font-bold text-white-hot text-sm">{m.credits} cr</p>
-                    <p className="text-edge text-xs">{creditsToGBP(m.credits)}</p>
-                    <Link href={`/studio?model=${m.id}`}
-                      className="block text-xs font-semibold px-2.5 py-1 rounded-lg transition-all"
-                      style={{ background: "rgba(106,76,255,.15)", color: "#A88FFF", border: "1px solid rgba(106,76,255,.25)", textDecoration: "none" }}>
-                      Create →
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="text-xs font-bold text-edge uppercase tracking-[0.15em]">Image Generation</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {IMAGE_MODELS.map((m) => (
-                <div key={m.id} className="v-card space-y-1 flex flex-col">
-                  <p className="font-semibold text-white-hot text-sm">{m.name}</p>
-                  <p className="text-mist text-xs flex-1">{m.description}</p>
-                  <p className="font-bold text-white-hot text-xs pt-1">
-                    {m.credits} cr{" "}
-                    <span className="text-edge font-normal">{creditsToGBP(m.credits)}</span>
-                  </p>
-                  <Link href={`/create/image?model=${m.id}`}
-                    className="block text-center text-xs font-semibold px-2 py-1.5 rounded-lg mt-2 transition-all"
-                    style={{ background: "rgba(43,228,255,.08)", color: "#2BE4FF", border: "1px solid rgba(43,228,255,.2)", textDecoration: "none" }}>
-                    Create →
-                  </Link>
-                </div>
-              ))}
+              {IMAGE_MODELS.map((m) => {
+                const preview = MODEL_PREVIEWS[m.id];
+                const isVid = preview && /\.(mp4|webm|mov)$/i.test(preview);
+                return (
+                  <div key={m.id} className="v-card overflow-hidden !p-0 flex flex-col">
+                    {preview && (
+                      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                        {isVid ? (
+                          <video src={preview} autoPlay muted loop playsInline
+                            className="absolute inset-0 w-full h-full object-cover" />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={preview} alt={m.name}
+                            className="absolute inset-0 w-full h-full object-cover" />
+                        )}
+                        <div className="absolute inset-0"
+                          style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(13,15,32,.85) 100%)" }} />
+                      </div>
+                    )}
+                    <div className="p-3 space-y-1 flex flex-col flex-1">
+                      <p className="font-semibold text-white-hot text-sm">{m.name}</p>
+                      <p className="text-mist text-xs flex-1">{m.description}</p>
+                      <p className="font-bold text-white-hot text-xs pt-1">
+                        {m.credits} cr{" "}
+                        <span className="text-edge font-normal">{creditsToGBP(m.credits)}</span>
+                      </p>
+                      <Link href={`/create/image?model=${m.id}`}
+                        className="block text-center text-xs font-semibold px-2 py-1.5 rounded-lg mt-2 transition-all"
+                        style={{ background: "rgba(43,228,255,.08)", color: "#2BE4FF", border: "1px solid rgba(43,228,255,.2)", textDecoration: "none" }}>
+                        Create →
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
