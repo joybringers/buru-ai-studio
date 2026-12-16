@@ -473,12 +473,12 @@ export default function Home() {
         </div>
 
         <div>
-          {/* Masonry grid — 2 cols mobile, 3 cols tablet, 4 cols desktop */}
-          <div className="columns-2 md:columns-3 xl:columns-4 gap-2 px-2">
+          {/* Grid — 2 cols mobile, 3 cols tablet, 4 cols desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 px-2" style={{ alignItems: "start" }}>
             {REEL_ITEMS.map((item, i) => (
               <div
                 key={i}
-                className="break-inside-avoid mb-3 rounded-xl overflow-hidden relative group cursor-pointer"
+                className="rounded-xl overflow-hidden relative group cursor-pointer"
                 style={{
                   aspectRatio: item.aspect.replace(":", " / "),
                   background: item.bg,
