@@ -581,8 +581,15 @@ export default function Home() {
       {/* ── BRAND STRIP ────────────────────────────────────────────────── */}
       <div className="breakout py-10 overflow-hidden"
         style={{ background: "#060810", borderTop: "1px solid #1E2140" }}>
-        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase mb-8"
-          style={{ color: "#4A5280" }}>
+        <p className="text-center font-bold tracking-[0.18em] uppercase mb-10"
+          style={{
+            fontSize: "clamp(1rem, 2vw, 1.4rem)",
+            background: "linear-gradient(90deg, #A88FFF 0%, #2BE4FF 50%, #7FFF6B 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+            letterSpacing: "0.18em",
+          }}>
           Loved by 10M+ creators, brands, and studios worldwide
         </p>
         <div className="relative overflow-hidden"
