@@ -140,16 +140,15 @@ const FAQ_ITEMS = [
   },
 ];
 
-// Add your own AI-generated video src URLs here to populate the reel
 const REEL_ITEMS = [
-  { label: "Luxury Product Ad",    model: "Kling Pro 2.0",  src: "", bg: "linear-gradient(135deg, #1a0533 0%, #4f1d96 50%, #6A4CFF 100%)" },
-  { label: "Golden Hour Portrait", model: "FLUX 1.1 Pro",   src: "", bg: "linear-gradient(135deg, #1c1917 0%, #92400e 50%, #ca8a04 100%)" },
-  { label: "Music Video Scene",    model: "Kling v1.6",     src: "", bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2F6BFF 100%)" },
-  { label: "Brand Story Film",     model: "AI Director",    src: "", bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0d9488 100%)" },
-  { label: "Portrait Relight",     model: "AI Relight",     src: "", bg: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #818cf8 100%)" },
-  { label: "Sci-fi Trailer",       model: "Kling Pro 2.0",  src: "", bg: "linear-gradient(135deg, #030712 0%, #1e3a8a 50%, #38bdf8 100%)" },
-  { label: "Voice Clone Lip Sync", model: "Lip Sync AI",    src: "", bg: "linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #A88FFF 100%)" },
-  { label: "Background Remove",    model: "Remove BG",      src: "", bg: "linear-gradient(135deg, #0c0a1a 0%, #312e81 50%, #4f46e5 100%)" },
+  { label: "Portrait Film",        model: "Kling Pro 2.0",  src: "/previews/v1.mp4",             bg: "linear-gradient(135deg, #1a0533 0%, #4f1d96 50%, #6A4CFF 100%)" },
+  { label: "AI Portrait",          model: "FLUX 1.1 Pro",   src: "/previews/2e.jpg",             bg: "linear-gradient(135deg, #1c1917 0%, #92400e 50%, #ca8a04 100%)" },
+  { label: "Cinematic Scene",      model: "AI Director",    src: "/previews/cinematic-scene.mp4",bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0d9488 100%)" },
+  { label: "Product Shot",         model: "FLUX 1.1 Pro",   src: "/previews/3e.jpg",             bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2F6BFF 100%)" },
+  { label: "Family Story",         model: "Kling v1.6",     src: "/previews/v2.mp4",             bg: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #818cf8 100%)" },
+  { label: "Golden Hour",          model: "FLUX 1.1 Pro",   src: "/previews/4e.jpg",             bg: "linear-gradient(135deg, #1c1917 0%, #78350f 50%, #ca8a04 100%)" },
+  { label: "Cinematic Short",      model: "Kling Pro 2.0",  src: "/previews/v3.mp4",             bg: "linear-gradient(135deg, #030712 0%, #1e3a8a 50%, #38bdf8 100%)" },
+  { label: "Close-up Scene",       model: "Kling v1.6",     src: "/previews/v4.mp4",             bg: "linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #A88FFF 100%)" },
 ] as const;
 
 const MARQUEE_ROW_1 = [
@@ -467,7 +466,7 @@ export default function Home() {
                 className="relative shrink-0 rounded-xl overflow-hidden"
                 style={{ width: 220, height: 138, background: item.bg }}
               >
-                {item.src ? (
+                {item.src.match(/\.(mp4|webm|mov)$/i) ? (
                   <video
                     src={item.src}
                     autoPlay
@@ -476,8 +475,14 @@ export default function Home() {
                     playsInline
                     className="absolute inset-0 w-full h-full object-cover"
                   />
+                ) : item.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
                 ) : (
-                  /* Animated scan-line placeholder until real video is added */
                   <div className="absolute inset-0 overflow-hidden">
                     <div
                       className="absolute left-0 right-0 h-0.5 opacity-30"
