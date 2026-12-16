@@ -23,7 +23,12 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#1E2140] bg-[#090B1A]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 backdrop-blur-md"
+        style={{
+          background: "rgba(10,12,32,0.92)",
+          borderBottom: "1px solid rgba(106,76,255,0.25)",
+          boxShadow: "0 1px 0 0 rgba(106,76,255,0.08), 0 4px 24px rgba(0,0,0,0.4)",
+        }}>
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
 
           {/* Left: logo + nav */}
@@ -42,8 +47,8 @@ export default function Header() {
                   href={href}
                   className={`px-3 py-1.5 rounded-lg transition-colors ${
                     isActive(href)
-                      ? "text-[#F2F6FF] bg-[#1E2140]"
-                      : "text-[#A8B0D8] hover:text-[#F2F6FF] hover:bg-[#1E2140]/60"
+                      ? "text-white bg-[#1E2550]"
+                      : "text-[#C4CCF0] hover:text-white hover:bg-[#1E2550]/60"
                   }`}
                 >
                   {label}
@@ -58,13 +63,13 @@ export default function Header() {
               <>
                 {/* Monthly cap bar */}
                 <div className="hidden lg:flex items-center gap-2">
-                  <div className="w-16 h-1 rounded-full bg-[#1E2140] overflow-hidden">
+                  <div className="w-16 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,.08)" }}>
                     <div
-                      className={`h-full rounded-full transition-all ${nearCap ? "bg-amber-500" : "bg-[#6A4CFF]"}`}
-                      style={{ width: `${capPct}%` }}
+                      className={`h-full rounded-full transition-all ${nearCap ? "bg-amber-400" : ""}`}
+                      style={{ width: `${capPct}%`, ...(!nearCap ? { background: "linear-gradient(90deg, #6A4CFF, #A88FFF)" } : {}) }}
                     />
                   </div>
-                  <span className={`text-xs ${nearCap ? "text-amber-400" : "text-[#4A5280]"}`}>
+                  <span className={`text-xs font-medium ${nearCap ? "text-amber-400" : "text-[#7B84B8]"}`}>
                     {monthlySpent}/{monthlyCap}
                   </span>
                 </div>
@@ -72,20 +77,25 @@ export default function Header() {
                 {/* Credits */}
                 <button
                   onClick={() => setShowTopUp(true)}
-                  className="flex items-center gap-1.5 bg-[#121530] hover:bg-[#1E2140] border border-[#1E2140] hover:border-[#6A4CFF]/30 px-3 py-1.5 rounded-lg transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all"
+                  style={{
+                    background: "rgba(106,76,255,0.12)",
+                    border: "1px solid rgba(106,76,255,0.3)",
+                  }}
                 >
-                  <span className="font-semibold text-[#F2F6FF] text-xs">{balance} cr</span>
-                  <span className="text-[#4A5280] text-xs">{creditsToGBP(balance)}</span>
-                  <span className="text-xs text-[#6A4CFF] border-l border-[#1E2140] pl-1.5 ml-0.5">+ Top up</span>
+                  <span className="font-bold text-white text-xs">{balance} cr</span>
+                  <span className="text-[#8B94C8] text-xs">{creditsToGBP(balance)}</span>
+                  <span className="text-xs font-semibold text-[#A88FFF] border-l pl-1.5 ml-0.5"
+                    style={{ borderColor: "rgba(106,76,255,0.3)" }}>+ Top up</span>
                 </button>
 
-                <div className="flex items-center gap-2 pl-2 border-l border-[#1E2140]">
-                  <span className="text-xs text-[#4A5280] max-w-[100px] truncate hidden lg:block">
+                <div className="flex items-center gap-2 pl-2" style={{ borderLeft: "1px solid rgba(255,255,255,.1)" }}>
+                  <span className="text-xs text-[#7B84B8] max-w-[100px] truncate hidden lg:block">
                     {session.user.email}
                   </span>
                   <button
                     onClick={() => signOut({ callbackUrl: "/auth/signin" })}
-                    className="text-xs text-[#4A5280] hover:text-[#F2F6FF] transition-colors"
+                    className="text-xs text-[#7B84B8] hover:text-white transition-colors"
                   >
                     Sign out
                   </button>
@@ -97,15 +107,20 @@ export default function Header() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={openSignIn}
-                  className="text-xs text-[#A8B0D8] hover:text-[#F2F6FF] transition-colors px-3 py-1.5"
+                  className="text-xs text-[#C4CCF0] hover:text-white transition-colors px-3 py-1.5"
                 >
                   Sign in
                 </button>
                 <button
                   onClick={openSignIn}
-                  className="text-xs font-semibold bg-white hover:bg-[#F2F6FF] text-[#090B1A] px-4 py-1.5 rounded-lg transition-colors"
+                  className="text-xs font-semibold px-4 py-1.5 rounded-lg transition-all"
+                  style={{
+                    background: "linear-gradient(135deg, #6A4CFF, #A88FFF)",
+                    color: "#fff",
+                    boxShadow: "0 0 16px rgba(106,76,255,0.4)",
+                  }}
                 >
-                  Start for free →
+                  Start for free
                 </button>
               </div>
             )}
