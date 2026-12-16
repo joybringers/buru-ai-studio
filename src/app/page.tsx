@@ -480,7 +480,7 @@ export default function Home() {
                 key={i}
                 className="rounded-xl overflow-hidden relative group cursor-pointer"
                 style={{
-                  aspectRatio: item.aspect.replace(":", " / "),
+                  aspectRatio: "16 / 9",
                   background: item.bg,
                 }}
                 onClick={() => router.push(`/studio?prompt=${encodeURIComponent(item.prompt)}`)}
