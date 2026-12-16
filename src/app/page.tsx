@@ -561,18 +561,25 @@ export default function Home() {
       </div>
 
       {/* ── SOCIAL PROOF STRIP ─────────────────────────────────────────── */}
-      <div className="breakout py-6 px-4" style={{ borderTop: "1px solid #1E2140", background: "#090B1A" }}>
-        <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="breakout py-10 px-6" style={{ borderTop: "1px solid #1E2140", background: "#090B1A" }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6">
           {[
             { stat: "10+",    label: "AI models in one place" },
             { stat: "4",      label: "Creative formats" },
             { stat: "£0",     label: "No subscription needed" },
             { stat: "∞",      label: "Credits never expire" },
           ].map(({ stat, label }) => (
-            <div key={label} className="text-center space-y-1">
-              <p className="font-bold text-[#F2F6FF] text-2xl leading-none"
-                style={{ fontFamily: "var(--font-poppins)" }}>{stat}</p>
-              <p className="text-xs text-[#4A5280]">{label}</p>
+            <div key={label} className="text-center space-y-2">
+              <p className="font-bold leading-none"
+                style={{
+                  fontFamily: "var(--font-poppins)",
+                  fontSize: "clamp(2.2rem, 5vw, 3.5rem)",
+                  background: "linear-gradient(135deg, #fff 0%, #A88FFF 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}>{stat}</p>
+              <p className="text-sm font-medium" style={{ color: "#6B7399" }}>{label}</p>
             </div>
           ))}
         </div>
