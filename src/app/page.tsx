@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -153,48 +153,6 @@ const MARQUEE_ROW_2 = [
   "Voice Clone", "Cinematic Grade", "AI Narration", "Film Export",
 ];
 
-const SHOWCASE_ITEMS = [
-  {
-    type: "FILM",
-    title: "Lagos Street Musician",
-    sub: "90s short film · AI-scripted & storyboarded",
-    gradient: "linear-gradient(145deg, #1a0533 0%, #2d1b69 40%, #1e3a8a 100%)",
-    accent: "#A88FFF",
-    visual: "film",
-  },
-  {
-    type: "IMAGE",
-    title: "Golden Hour Portrait",
-    sub: "FLUX 1.1 Pro · 4K resolution",
-    gradient: "linear-gradient(145deg, #082f49 0%, #0c4a6e 40%, #0369a1 100%)",
-    accent: "#38bdf8",
-    visual: "image",
-  },
-  {
-    type: "VIDEO",
-    title: "Luxury Product Commercial",
-    sub: "Kling Pro 2.0 · 10 seconds · 1080p",
-    gradient: "linear-gradient(145deg, #172554 0%, #1d4ed8 50%, #2563eb 100%)",
-    accent: "#93c5fd",
-    visual: "video",
-  },
-  {
-    type: "AUDIO",
-    title: "Cinematic Orchestral Score",
-    sub: "Stable Audio · 2 minutes · 44.1 kHz",
-    gradient: "linear-gradient(145deg, #042f2e 0%, #0d9488 50%, #0f766e 100%)",
-    accent: "#2BE4FF",
-    visual: "audio",
-  },
-  {
-    type: "FILM",
-    title: "Afrobeat Music Video",
-    sub: "AI-directed · 3 minutes · Full production pipeline",
-    gradient: "linear-gradient(145deg, #1e1b4b 0%, #3730a3 40%, #4f46e5 100%)",
-    accent: "#c4b5fd",
-    visual: "film",
-  },
-];
 
 function MarqueeStrip({ items, direction }: { items: string[]; direction: "left" | "right" }) {
   const doubled = [...items, ...items];
@@ -224,67 +182,6 @@ function MarqueeStrip({ items, direction }: { items: string[]; direction: "left"
   );
 }
 
-function ShowcaseVisual({ visual, accent }: { visual: string; accent: string }) {
-  if (visual === "film") {
-    return (
-      <div className="absolute inset-6 flex flex-col gap-2 opacity-30">
-        {[0, 1, 2].map((row) => (
-          <div key={row} className="flex gap-2 flex-1">
-            {[0, 1, 2, 3].map((col) => (
-              <div key={col} className="flex-1 rounded border opacity-60"
-                style={{ borderColor: accent, background: `${accent}10` }} />
-            ))}
-          </div>
-        ))}
-      </div>
-    );
-  }
-  if (visual === "image") {
-    return (
-      <div className="absolute inset-8 rounded-xl opacity-25 border-2"
-        style={{ borderColor: accent, background: `${accent}08` }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-16 h-16 rounded-full border-2 opacity-60" style={{ borderColor: accent }} />
-        </div>
-      </div>
-    );
-  }
-  if (visual === "video") {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center opacity-25">
-        <div className="w-20 h-20 rounded-full border-2 flex items-center justify-center"
-          style={{ borderColor: accent }}>
-          <div className="ml-1 border-y-8 border-l-14 border-y-transparent"
-            style={{ borderLeftColor: accent, width: 0, height: 0,
-              borderTop: "8px solid transparent", borderBottom: "8px solid transparent",
-              borderLeft: `14px solid ${accent}` }} />
-        </div>
-        {/* Scan line */}
-        <div className="absolute top-0 left-0 right-0 h-0.5 opacity-40"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
-            animation: "scan-line 2.5s linear infinite",
-          }} />
-      </div>
-    );
-  }
-  if (visual === "audio") {
-    return (
-      <div className="absolute inset-0 flex items-end justify-center gap-1 pb-12 opacity-30">
-        {[40, 70, 55, 90, 45, 80, 60, 75, 50, 85, 40, 65, 90, 55, 70, 45, 80].map((h, i) => (
-          <div key={i} className="w-1 rounded-sm"
-            style={{
-              height: h * 0.6,
-              background: accent,
-              animation: `waveform ${0.6 + (i % 5) * 0.15}s ease-in-out infinite`,
-              animationDelay: `${i * 0.07}s`,
-            }} />
-        ))}
-      </div>
-    );
-  }
-  return null;
-}
 
 export default function Home() {
   const router = useRouter();
@@ -292,17 +189,9 @@ export default function Home() {
   const { open: openSignIn } = useSignInModal();
   const [mode, setMode] = useState<ModeId>("film");
   const [prompt, setPrompt] = useState("");
-  const [activeSlide, setActiveSlide] = useState(0);
   const [featureTab, setFeatureTab] = useState<string>("film");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [reelCat, setReelCat] = useState<ReelCategory | "All">("All");
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((s) => (s + 1) % SHOWCASE_ITEMS.length);
-    }, 3500);
-    return () => clearInterval(timer);
-  }, []);
 
   const submit = () => {
     const m = MODES.find((x) => x.id === mode);
@@ -573,9 +462,9 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── SHOWCASE CAROUSEL ──────────────────────────────────────────── */}
-      <section className="pt-20 pb-10 px-4">
-        <div className="max-w-4xl mx-auto">
+      {/* ── SHOWCASE GRID ──────────────────────────────────────────────── */}
+      <section className="pt-20 pb-10 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Showcase</p>
             <h2 className="font-display font-bold text-white-hot tracking-tight"
@@ -584,74 +473,55 @@ export default function Home() {
             </h2>
           </div>
 
-          {/* Carousel */}
-          <div className="relative rounded-2xl overflow-hidden" style={{ height: 320 }}>
-            {SHOWCASE_ITEMS.map((item, i) => (
+          {/* Masonry grid — 2 cols mobile, 3 cols tablet, 4 cols desktop */}
+          <div className="columns-2 md:columns-3 xl:columns-4 gap-3">
+            {REEL_ITEMS.map((item, i) => (
               <div
                 key={i}
-                className="absolute inset-0 transition-opacity duration-700"
+                className="break-inside-avoid mb-3 rounded-xl overflow-hidden relative group cursor-pointer"
                 style={{
-                  opacity: i === activeSlide ? 1 : 0,
-                  background: item.gradient,
-                  pointerEvents: i === activeSlide ? "auto" : "none",
+                  aspectRatio: item.aspect.replace(":", " / "),
+                  background: item.bg,
                 }}
+                onClick={() => router.push(`/studio?prompt=${encodeURIComponent(item.prompt)}`)}
               >
-                {/* Decorative visual element */}
-                <ShowcaseVisual visual={item.visual} accent={item.accent} />
-
-                {/* Top-right type tag */}
-                <div className="absolute top-5 right-5">
-                  <span
-                    className="text-[10px] font-black tracking-[0.2em] px-3 py-1 rounded-pill"
-                    style={{
-                      background: `${item.accent}22`,
-                      border: `1px solid ${item.accent}44`,
-                      color: item.accent,
-                    }}
-                  >
-                    {item.type}
+                {item.src.match(/\.(mp4|webm|mov)$/i) ? (
+                  <video
+                    src={item.src}
+                    autoPlay muted loop playsInline
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
+                {/* Gradient scrim */}
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 50%)" }} />
+                {/* Category chip */}
+                <div className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                  style={{ background: "rgba(106,76,255,.75)", color: "#fff", backdropFilter: "blur(4px)" }}>
+                  {item.category}
+                </div>
+                {/* Recording dot */}
+                <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-red-500"
+                  style={{ animation: "v-blink 1.8s step-start infinite", animationDelay: `${(i % 5) * 0.4}s` }} />
+                {/* Label */}
+                <div className="absolute bottom-0 left-0 right-0 px-3 py-2">
+                  <p className="text-white text-xs font-semibold leading-tight truncate">{item.label}</p>
+                  <p className="text-[10px] leading-tight" style={{ color: "rgba(255,255,255,.45)" }}>{item.model}</p>
+                </div>
+                {/* Hover CTA */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="px-3 py-1.5 rounded-full text-xs font-bold text-white"
+                    style={{ background: "rgba(106,76,255,.85)", backdropFilter: "blur(6px)" }}>
+                    Try this style →
                   </span>
                 </div>
-
-                {/* Bottom overlay */}
-                <div className="absolute bottom-0 left-0 right-0 p-6"
-                  style={{ background: "linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 100%)" }}>
-                  <p className="font-display font-bold text-white-hot text-xl">{item.title}</p>
-                  <p className="text-sm mt-1" style={{ color: item.accent, opacity: 0.85 }}>{item.sub}</p>
-                </div>
-
-                {/* Top gradient line */}
-                <div className="absolute top-0 left-0 right-0 h-px"
-                  style={{ background: `linear-gradient(90deg, transparent, ${item.accent}55, transparent)` }} />
               </div>
-            ))}
-
-            {/* Progress bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/10">
-              <div
-                className="h-full transition-all duration-300"
-                style={{
-                  width: `${((activeSlide + 1) / SHOWCASE_ITEMS.length) * 100}%`,
-                  background: SHOWCASE_ITEMS[activeSlide].accent,
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Dot navigation */}
-          <div className="flex justify-center gap-2 mt-5">
-            {SHOWCASE_ITEMS.map((item, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveSlide(i)}
-                className="rounded-pill transition-all duration-300"
-                style={{
-                  width: i === activeSlide ? 24 : 8,
-                  height: 8,
-                  background: i === activeSlide ? item.accent : "rgba(168,176,216,.25)",
-                }}
-                aria-label={`Go to slide ${i + 1}`}
-              />
             ))}
           </div>
         </div>
