@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Poppins, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import Providers from "@/components/Providers";
@@ -10,6 +10,12 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-poppins",
+});
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
 });
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://buruai.elmorilx.com";
@@ -46,7 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="en" data-theme="dark" className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}>
       <body className={`${inter.className} bg-night text-white-hot`}>
         <Providers>
           <AppShell>{children}</AppShell>

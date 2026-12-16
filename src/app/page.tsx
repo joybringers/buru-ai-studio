@@ -921,45 +921,60 @@ export default function Home() {
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-20 px-6" style={{ borderTop: "1px solid #1E2140" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">FAQ</p>
-            <h2 className="font-display font-bold tracking-tight"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3rem)",
-                background: "linear-gradient(135deg, #A88FFF 0%, #2BE4FF 60%, #7FFF6B 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}>
+        <div className="max-w-6xl mx-auto">
+
+          {/* Inline header: "FAQ ——— Common questions" */}
+          <div className="flex items-center gap-6 mb-14 flex-wrap">
+            <span className="text-xs font-bold tracking-[0.25em] uppercase shrink-0"
+              style={{ color: "#4A5280" }}>FAQ</span>
+            <div className="flex-1 h-px" style={{ background: "#1E2140", minWidth: 24 }} />
+            <h2 style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
+              fontStyle: "italic",
+              fontWeight: 700,
+              lineHeight: 1.1,
+              background: "linear-gradient(135deg, #A88FFF 0%, #2BE4FF 55%, #7FFF6B 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              letterSpacing: "-0.02em",
+            }}>
               Common questions
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+          {/* Accordion list — single column, questions always coloured */}
+          <div className="divide-y" style={{ borderColor: "#1E2140" }}>
             {FAQ_ITEMS.map((item, i) => {
               const accent = FAQ_COLORS[i % FAQ_COLORS.length];
               const isOpen = openFaq === i;
               return (
-                <div key={i} className="v-card overflow-hidden"
-                  style={{ padding: 0, border: isOpen ? `1px solid ${accent}40` : undefined }}>
+                <div key={i}>
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
+                    className="w-full flex items-start justify-between gap-6 text-left py-7"
                   >
-                    <span className="text-base font-semibold leading-snug"
-                      style={{ color: isOpen ? accent : "#E8E8F0" }}>{item.q}</span>
-                    <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all text-sm font-bold"
+                    <span className="font-bold leading-tight transition-all"
+                      style={{
+                        fontFamily: "var(--font-playfair)",
+                        fontSize: "clamp(1.3rem, 2.5vw, 1.9rem)",
+                        color: accent,
+                        letterSpacing: "-0.015em",
+                      }}>{item.q}</span>
+                    <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all font-bold text-base mt-1"
                       style={{
                         background: isOpen ? `${accent}20` : "rgba(255,255,255,.04)",
                         color: isOpen ? accent : "#4A5280",
                         transform: isOpen ? "rotate(45deg)" : "none",
+                        border: `1px solid ${isOpen ? accent + "40" : "#1E2140"}`,
                       }}>
                       +
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5">
-                      <p className="text-sm text-mist leading-relaxed">{item.a}</p>
+                    <div className="pb-7 max-w-3xl">
+                      <p className="text-base text-mist leading-relaxed">{item.a}</p>
                     </div>
                   )}
                 </div>
