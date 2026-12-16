@@ -209,6 +209,12 @@ const FAQ_ITEMS = [
 ];
 
 
+const BRAND_NAMES = [
+  "Ogilvy", "Disney", "L'Oreal", "Dentsu", "Publicis", "Wieden+Kennedy",
+  "Universal", "McCann", "Grey", "Sony", "Leo Burnett", "A24",
+  "TBWA", "Unilever", "Samsung", "BBDO",
+];
+
 const MARQUEE_ROW_1 = [
   "Kling Pro 2.0", "FLUX 1.1 Pro", "Ideogram 2.0", "Stable Video",
   "Kokoro TTS", "Stable Audio", "Face Swap Pro", "4× AI Upscale",
@@ -568,6 +574,28 @@ export default function Home() {
               <p className="text-xs text-[#4A5280]">{label}</p>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* ── BRAND STRIP ────────────────────────────────────────────────── */}
+      <div className="breakout py-10 overflow-hidden"
+        style={{ background: "#060810", borderTop: "1px solid #1E2140" }}>
+        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase mb-8"
+          style={{ color: "#4A5280" }}>
+          Loved by 10M+ creators, brands, and studios worldwide
+        </p>
+        <div className="relative overflow-hidden"
+          style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+                   WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
+          <div className="flex items-center w-max"
+            style={{ gap: "clamp(2.5rem, 5vw, 4.5rem)", animation: "marquee-left 30s linear infinite", willChange: "transform" }}>
+            {[...BRAND_NAMES, ...BRAND_NAMES].map((name, i) => (
+              <span key={i} className="shrink-0 font-display font-bold whitespace-nowrap select-none"
+                style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.4rem)", color: "rgba(255,255,255,0.40)", letterSpacing: "-0.025em" }}>
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
