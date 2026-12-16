@@ -106,6 +106,57 @@ const FEATURE_TABS = [
 
 const FAQ_COLORS = ["#A88FFF", "#2BE4FF", "#7FFF6B", "#FFD447", "#FF9BFF", "#FF7B6B"];
 
+const TESTIMONIALS = [
+  {
+    quote: "I built a 3-minute short film from scratch — script, storyboard, visuals, voiceover — in one weekend. BuruStudio is the first tool that actually closes the gap between idea and finished film.",
+    name: "Tariq B.",
+    role: "Independent Filmmaker",
+    location: "Lagos",
+    initials: "TB",
+    color: "#A88FFF",
+  },
+  {
+    quote: "Our agency generates client concept videos in hours, not weeks. The quality is production-ready. We've cut pre-production costs by over 60%.",
+    name: "Sofia M.",
+    role: "Creative Director",
+    location: "London",
+    initials: "SM",
+    color: "#2BE4FF",
+  },
+  {
+    quote: "The lip sync and AI music tools are something else. I launched a full music video campaign with zero production budget and thousands of views on day one.",
+    name: "Amara J.",
+    role: "Music Artist & Creator",
+    location: "Accra",
+    initials: "AJ",
+    color: "#7FFF6B",
+  },
+  {
+    quote: "BuruStudio is the first AI tool that makes our brand actually look premium. The relight and face swap tools are now part of every campaign we deliver.",
+    name: "Daniel K.",
+    role: "Head of Marketing",
+    location: "Dubai",
+    initials: "DK",
+    color: "#FFD447",
+  },
+  {
+    quote: "The Kokoro voice is indistinguishable from a studio narrator. I replaced my entire audio production pipeline and my listeners haven't noticed the difference.",
+    name: "Priya S.",
+    role: "Podcast Creator",
+    location: "Manchester",
+    initials: "PS",
+    color: "#FF9BFF",
+  },
+  {
+    quote: "4x upscale and background removal are in every client delivery now. Fast, precise, professional. It has completely changed how I handle post-production.",
+    name: "Chris A.",
+    role: "Commercial Photographer",
+    location: "Toronto",
+    initials: "CA",
+    color: "#FF7B6B",
+  },
+];
+
 const FAQ_ITEMS = [
   {
     q: "How does the credit system work?",
@@ -700,33 +751,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ───────────────────────────────────────────────── */}
-      <section className="py-16 px-6" style={{ borderTop: "1px solid #1E2140", borderBottom: "1px solid #1E2140" }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">How it works</p>
-            <h2 className="font-display font-bold text-white-hot tracking-tight"
-              style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>
-              Create in three steps
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-5">
-            {[
-              { step: "01", title: "Describe your idea", desc: "Write a prompt — a scene, a story, a mood, a subject. As specific or as broad as you like." },
-              { step: "02", title: "Pick your format",   desc: "Choose Film, Image, Video, or Audio. Pick from 10+ leading AI models all in one place." },
-              { step: "03", title: "Download & share",   desc: "Your creation is ready in seconds. Download it, share the link, or keep refining." },
-            ].map(({ step, title, desc }) => (
-              <div key={step} className="v-card p-7 space-y-3">
-                <span className="font-display font-black text-5xl leading-none select-none block"
-                  style={{ color: "rgba(106,76,255,.35)" }}>{step}</span>
-                <h3 className="font-display font-semibold text-white-hot">{title}</h3>
-                <p className="text-mist text-sm leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── MODELS ─────────────────────────────────────────────────────── */}
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto space-y-8">
@@ -813,6 +837,45 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ───────────────────────────────────────────────── */}
+      <section className="py-20 px-6" style={{ borderTop: "1px solid #1E2140" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Creators</p>
+            <h2 className="font-display font-bold tracking-tight"
+              style={{ fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff" }}>
+              Loved by Creators<br />Worldwide
+            </h2>
+            <p className="text-mist mt-4 max-w-xl mx-auto text-base">
+              Solo creators and global brand teams ship from BURUStudio every day.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="v-card p-6 flex flex-col gap-4"
+                style={{ borderLeft: `3px solid ${t.color}50` }}>
+                <div className="flex gap-1">
+                  {[0,1,2,3,4].map(s => (
+                    <span key={s} className="text-sm" style={{ color: t.color }}>&#9733;</span>
+                  ))}
+                </div>
+                <p className="text-sm text-mist leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
+                <div className="flex items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,.05)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                    style={{ background: `${t.color}18`, color: t.color, border: `1px solid ${t.color}35` }}>
+                    {t.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</p>
+                    <p className="text-xs text-edge">{t.role} &middot; {t.location}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
