@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Poppins, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
@@ -20,9 +20,25 @@ const playfair = Playfair_Display({
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://buruai.elmorilx.com";
 
+export const viewport: Viewport = {
+  themeColor: "#6A4CFF",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export const metadata: Metadata = {
+  manifest: "/manifest.json",
   icons: {
     icon: "/favicon.svg",
+    apple: "/icons/apple-touch-icon.svg",
+    shortcut: "/favicon.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: PRODUCT_NAME,
   },
   title: {
     default: `${PRODUCT_NAME} — AI Image & Video Studio`,

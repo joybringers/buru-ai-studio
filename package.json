@@ -16,6 +16,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
     "@auth/prisma-adapter": "^2.11.3",
+    "@ducanh2912/next-pwa": "^10.2.9",
     "@fal-ai/client": "^1.11.0",
     "@prisma/client": "^6.19.3",
     "next": "14.2.35",
