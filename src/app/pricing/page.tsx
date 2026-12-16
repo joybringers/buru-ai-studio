@@ -137,7 +137,7 @@ function FeatureValue({ value }: { value: boolean | string }) {
   return <span className="text-[10px] text-[#A8B0D8] leading-tight block text-center px-1">{value}</span>;
 }
 
-function detectNigeria(): boolean {
+function detectNigeriaTimezone(): boolean {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return tz.startsWith("Africa/") && new Date().getTimezoneOffset() === -60;
@@ -148,10 +148,22 @@ function detectNigeria(): boolean {
 
 export default function PricingPage() {
   const [currency, setCurrency] = useState<Currency>("GBP");
+  const [isNigeria, setIsNigeria] = useState(false);
   const { open: openSignIn } = useSignInModal();
 
   useEffect(() => {
-    if (detectNigeria()) setCurrency("NGN");
+    fetch("/api/geo")
+      .then((r) => r.json())
+      .then(({ isNigeria: ng }: { isNigeria: boolean }) => {
+        const nigeria = ng ?? detectNigeriaTimezone();
+        setIsNigeria(nigeria);
+        if (nigeria) setCurrency("NGN");
+      })
+      .catch(() => {
+        const nigeria = detectNigeriaTimezone();
+        setIsNigeria(nigeria);
+        if (nigeria) setCurrency("NGN");
+      });
   }, []);
 
   return (
@@ -188,7 +200,7 @@ export default function PricingPage() {
         <div className="flex justify-center mb-10">
           <div className="inline-flex rounded-lg p-1 gap-0.5"
             style={{ background: "#121530", border: "1px solid #1E2140" }}>
-            {(["GBP", "USD", "NGN"] as Currency[]).map((c) => (
+            {(["GBP", "USD", ...(isNigeria ? ["NGN"] : [])] as Currency[]).map((c) => (
               <button
                 key={c}
                 onClick={() => setCurrency(c)}

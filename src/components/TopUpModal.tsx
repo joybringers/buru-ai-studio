@@ -13,7 +13,7 @@ interface Props {
   onClose: () => void;
 }
 
-function detectNigeria(): boolean {
+function detectNigeriaTimezone(): boolean {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return tz.startsWith("Africa/") && new Date().getTimezoneOffset() === -60;
@@ -24,13 +24,25 @@ function detectNigeria(): boolean {
 
 export default function TopUpModal({ onClose }: Props) {
   const [currency, setCurrency] = useState<"GBP" | "NGN">("GBP");
+  const [isNigeria, setIsNigeria] = useState(false);
   const [selected, setSelected] = useState<CreditPack>(CREDIT_PACKS[1]);
   const [selectedNgn, setSelectedNgn] = useState(NGN_PACKS[1]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (detectNigeria()) setCurrency("NGN");
+    fetch("/api/geo")
+      .then((r) => r.json())
+      .then(({ isNigeria: ng }: { isNigeria: boolean }) => {
+        const nigeria = ng ?? detectNigeriaTimezone();
+        setIsNigeria(nigeria);
+        if (nigeria) setCurrency("NGN");
+      })
+      .catch(() => {
+        const nigeria = detectNigeriaTimezone();
+        setIsNigeria(nigeria);
+        if (nigeria) setCurrency("NGN");
+      });
   }, []);
 
   async function handleBuy() {
@@ -78,22 +90,24 @@ export default function TopUpModal({ onClose }: Props) {
           </button>
         </div>
 
-        {/* Currency tabs */}
-        <div className="flex gap-1 bg-zinc-800 rounded-xl p-1 mb-4">
-          {(["GBP", "NGN"] as const).map((c) => (
-            <button
-              key={c}
-              onClick={() => setCurrency(c)}
-              className={`flex-1 text-sm font-medium py-1.5 rounded-lg transition-colors ${
-                currency === c
-                  ? "bg-indigo-600 text-white"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              {c === "GBP" ? "£ GBP" : "₦ NGN"}
-            </button>
-          ))}
-        </div>
+        {/* Currency tabs — only shown for Nigerian IPs */}
+        {isNigeria && (
+          <div className="flex gap-1 bg-zinc-800 rounded-xl p-1 mb-4">
+            {(["GBP", "NGN"] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setCurrency(c)}
+                className={`flex-1 text-sm font-medium py-1.5 rounded-lg transition-colors ${
+                  currency === c
+                    ? "bg-indigo-600 text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                {c === "GBP" ? "£ GBP" : "₦ NGN"}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="flex flex-col gap-2 mb-5">
           {currency === "GBP"
