@@ -944,13 +944,13 @@ export default function Home() {
             </h2>
           </div>
 
-          {/* Accordion list — single column, questions always coloured */}
-          <div className="divide-y" style={{ borderColor: "#1E2140" }}>
+          {/* 2-column accordion grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
             {FAQ_ITEMS.map((item, i) => {
               const accent = FAQ_COLORS[i % FAQ_COLORS.length];
               const isOpen = openFaq === i;
               return (
-                <div key={i}>
+                <div key={i} style={{ borderBottom: "1px solid #1E2140" }}>
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
                     className="w-full flex items-start justify-between gap-6 text-left py-7"
@@ -958,7 +958,7 @@ export default function Home() {
                     <span className="font-bold leading-tight transition-all"
                       style={{
                         fontFamily: "var(--font-playfair)",
-                        fontSize: "clamp(1.3rem, 2.5vw, 1.9rem)",
+                        fontSize: "clamp(1.1rem, 2vw, 1.55rem)",
                         color: accent,
                         letterSpacing: "-0.015em",
                       }}>{item.q}</span>
@@ -973,8 +973,8 @@ export default function Home() {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pb-7 max-w-3xl">
-                      <p className="text-base text-mist leading-relaxed">{item.a}</p>
+                    <div className="pb-7">
+                      <p className="text-sm text-mist leading-relaxed">{item.a}</p>
                     </div>
                   )}
                 </div>
