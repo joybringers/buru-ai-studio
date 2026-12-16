@@ -25,16 +25,6 @@ const SUGGESTIONS = [
   "Documentary intro: deep-sea creatures, 60 seconds, narrated",
 ];
 
-const TOOLS = [
-  { label: "Upscale 4×",   icon: "↑",  href: "/tools/upscale",    badge: null },
-  { label: "Remove BG",    icon: "✂",  href: "/tools/background", badge: null },
-  { label: "Edit Image",   icon: "✏",  href: "/tools/inpaint",    badge: null },
-  { label: "Relight",      icon: "⊙",  href: "/tools/relight",    badge: "NEW" },
-  { label: "Voice Over",   icon: "◎",  href: "/tools/voiceover",  badge: "NEW" },
-  { label: "Lip Sync",     icon: "◉",  href: "/tools/lipsync",    badge: "NEW" },
-  { label: "Face Swap",    icon: "⬡",  href: "/tools/faceswap",   badge: "HOT" },
-  { label: "Inspirations", icon: "✦",  href: "/inspire",          badge: null },
-];
 
 const FEATURE_TABS = [
   {
@@ -45,12 +35,12 @@ const FEATURE_TABS = [
     headline: "From idea to screen, end to end",
     sub: "AI writes your script, plans every shot, and exports a shareable client review link — all in one project.",
     cards: [
-      { icon: "✍", title: "AI Script Writer",  desc: "One idea becomes a full shooting script in seconds." },
-      { icon: "▣", title: "Shot Storyboard",   desc: "Auto-generate visual boards from your scenes." },
-      { icon: "≡", title: "Film Bible",         desc: "Characters, world, tone — all organized in one place." },
-      { icon: "○", title: "Client Review",      desc: "Share a secure review link. No account needed for clients." },
+      { icon: "AI", title: "AI Script Writer",  desc: "One idea becomes a full shooting script in seconds." },
+      { icon: "SB", title: "Shot Storyboard",   desc: "Auto-generate visual boards from your scenes." },
+      { icon: "FB", title: "Film Bible",         desc: "Characters, world, tone — all organized in one place." },
+      { icon: "CR", title: "Client Review",      desc: "Share a secure review link. No account needed for clients." },
     ],
-    cta: { label: "Start a film →", href: "/projects" },
+    cta: { label: "Start a film", href: "/projects" },
   },
   {
     id: "video",
@@ -60,12 +50,12 @@ const FEATURE_TABS = [
     headline: "Cinematic video in seconds",
     sub: "Text to video, image to video, 10-second pro clips — all powered by Kling Pro 2.0.",
     cards: [
-      { icon: "▶", title: "Text to Video",   desc: "Describe a scene. Get a 5-second cinematic clip." },
-      { icon: "⬛", title: "Image to Video", desc: "Animate any photo into a smooth, motion clip." },
-      { icon: "↯", title: "10s Pro Video",  desc: "Longer, higher-quality video with Kling Pro." },
-      { icon: "◈", title: "Camera Control", desc: "Zoom, pan, dolly — direct the virtual camera." },
+      { icon: "T2", title: "Text to Video",   desc: "Describe a scene. Get a 5-second cinematic clip." },
+      { icon: "I2", title: "Image to Video", desc: "Animate any photo into a smooth, motion clip." },
+      { icon: "10", title: "10s Pro Video",  desc: "Longer, higher-quality video with Kling Pro." },
+      { icon: "CC", title: "Camera Control", desc: "Zoom, pan, dolly — direct the virtual camera." },
     ],
-    cta: { label: "Generate video →", href: "/studio" },
+    cta: { label: "Generate video", href: "/studio" },
   },
   {
     id: "image",
@@ -75,12 +65,12 @@ const FEATURE_TABS = [
     headline: "Studio-quality images, any style",
     sub: "FLUX 1.1 Pro, Ideogram, and more. From 3-credit quick drafts to 4K ultra-resolution.",
     cards: [
-      { icon: "✦", title: "FLUX 1.1 Pro",          desc: "Best-in-class photorealism and artistic detail." },
-      { icon: "T", title: "Ideogram v2",             desc: "AI that actually gets text and typography right." },
-      { icon: "↑", title: "4× Upscale",             desc: "Sharpen and enlarge any image to print quality." },
-      { icon: "✂", title: "Remove Background",      desc: "One click — perfect transparent cutout every time." },
+      { icon: "FX", title: "FLUX 1.1 Pro",          desc: "Best-in-class photorealism and artistic detail." },
+      { icon: "ID", title: "Ideogram v2",             desc: "AI that actually gets text and typography right." },
+      { icon: "4x", title: "4x Upscale",             desc: "Sharpen and enlarge any image to print quality." },
+      { icon: "BG", title: "Remove Background",      desc: "One click — perfect transparent cutout every time." },
     ],
-    cta: { label: "Create image →", href: "/create/image" },
+    cta: { label: "Create image", href: "/create/image" },
   },
   {
     id: "audio",
@@ -90,12 +80,12 @@ const FEATURE_TABS = [
     headline: "Voice, music, sound — all AI",
     sub: "Voiceovers, cloned voices, lip sync, and original scores. Everything your film's soundtrack needs.",
     cards: [
-      { icon: "◎", title: "AI Voiceover",  desc: "50+ voices. Paste your script, get the read." },
-      { icon: "●", title: "Voice Clone",  desc: "Clone any voice from a 10-second sample." },
-      { icon: "◉", title: "Lip Sync",      desc: "Match any audio track to a talking-head video." },
-      { icon: "♪", title: "AI Music",      desc: "30-second original scores from a text description." },
+      { icon: "VO", title: "AI Voiceover",  desc: "50+ voices. Paste your script, get the read." },
+      { icon: "VC", title: "Voice Clone",   desc: "Clone any voice from a 10-second sample." },
+      { icon: "LS", title: "Lip Sync",      desc: "Match any audio track to a talking-head video." },
+      { icon: "MU", title: "AI Music",      desc: "30-second original scores from a text description." },
     ],
-    cta: { label: "Make audio →", href: "/tools/voiceover" },
+    cta: { label: "Make audio", href: "/tools/voiceover" },
   },
   {
     id: "tools",
@@ -105,12 +95,12 @@ const FEATURE_TABS = [
     headline: "Transform anything you've already made",
     sub: "Edit, relight, inpaint, face swap — powerful post-production tools, AI-accelerated.",
     cards: [
-      { icon: "⊙", title: "AI Relight",  desc: "Change the lighting of any photo in one prompt." },
-      { icon: "⬡", title: "Face Swap",   desc: "Swap faces between images or video frames." },
-      { icon: "✏", title: "Inpaint",     desc: "Edit any region of an image with a mask + prompt." },
-      { icon: "✂", title: "Video Edit",  desc: "Restyle footage with AI prompts and effects." },
+      { icon: "RL", title: "AI Relight",  desc: "Change the lighting of any photo in one prompt." },
+      { icon: "FS", title: "Face Swap",   desc: "Swap faces between images or video frames." },
+      { icon: "IP", title: "Inpaint",     desc: "Edit any region of an image with a mask + prompt." },
+      { icon: "VE", title: "Video Edit",  desc: "Restyle footage with AI prompts and effects." },
     ],
-    cta: { label: "Explore tools →", href: "/tools/relight" },
+    cta: { label: "Explore tools", href: "/tools/relight" },
   },
 ] as const;
 
@@ -681,31 +671,6 @@ export default function Home() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ── TOOLS STRIP ────────────────────────────────────────────────── */}
-      <section className="pb-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-4">
-            Edit &amp; transform
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {TOOLS.map((tool) => (
-              <Link key={tool.label} href={tool.href} className="v-card flex items-center gap-3 !p-3"
-                style={{ textDecoration: "none" }}>
-                <span className="text-base flex-shrink-0 font-bold"
-                  style={{ color: "#6A4CFF", width: 20, textAlign: "center" }}>{tool.icon}</span>
-                <span className="text-white-hot text-xs font-medium flex-1">{tool.label}</span>
-                {tool.badge && (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-pill tracking-wider flex-shrink-0"
-                    style={{ background: "rgba(106,76,255,.2)", color: "#A88FFF", border: "1px solid rgba(106,76,255,.3)" }}>
-                    {tool.badge}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
