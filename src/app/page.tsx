@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CREDIT_PACKS, MODELS, creditsToGBP } from "@/config";
 import RefCapture from "@/components/RefCapture";
+import BuruLogo from "@/components/BuruLogo";
 import { useSignInModal } from "@/context/SignInModalContext";
 import { useSession } from "next-auth/react";
 import { REEL_ITEMS, reelCardWidth, type ReelCategory } from "@/data/reel-items";
@@ -1107,6 +1108,143 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── FOOTER ─────────────────────────────────────────────────────── */}
+      <footer className="breakout px-6 pt-16 pb-8"
+        style={{ background: "#060810", borderTop: "1px solid #1E2140" }}>
+        <div className="max-w-7xl mx-auto">
+
+          {/* Top grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12"
+            style={{ borderBottom: "1px solid #1E2140" }}>
+
+            {/* Brand col */}
+            <div className="col-span-2 md:col-span-1 space-y-4">
+              <BuruLogo className="text-lg" />
+              <p className="text-xs text-mist leading-relaxed max-w-[200px]">
+                One platform for every creative format — film, image, video, audio, and tools.
+              </p>
+              <div className="flex gap-3 pt-1">
+                {[
+                  { href: "https://twitter.com/burustudio", label: "X / Twitter",
+                    path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" },
+                  { href: "https://instagram.com/burustudio", label: "Instagram",
+                    path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" },
+                  { href: "https://youtube.com/@burustudio", label: "YouTube",
+                    path: "M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
+                  { href: "https://tiktok.com/@burustudio", label: "TikTok",
+                    path: "M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.75a8.26 8.26 0 004.84 1.55V6.86a4.85 4.85 0 01-1.07-.17z" },
+                ].map(({ href, label, path }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                    aria-label={label}
+                    className="w-8 h-8 rounded-lg flex items-center justify-center transition-all"
+                    style={{ background: "rgba(255,255,255,.05)", color: "#4A5280" }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(106,76,255,.2)"; (e.currentTarget as HTMLElement).style.color = "#A88FFF"; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,.05)"; (e.currentTarget as HTMLElement).style.color = "#4A5280"; }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={path} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Product col */}
+            <div className="space-y-3">
+              <p className="text-xs font-bold tracking-[0.15em] uppercase" style={{ color: "#4A5280" }}>Product</p>
+              {[
+                { label: "Studio",          href: "/studio" },
+                { label: "Film Projects",   href: "/projects" },
+                { label: "Create Image",    href: "/create/image" },
+                { label: "Create Audio",    href: "/tools/voiceover" },
+                { label: "Inspirations",    href: "/inspire" },
+                { label: "Gallery",         href: "/gallery" },
+                { label: "Pricing",         href: "/pricing" },
+              ].map(({ label, href }) => (
+                <Link key={label} href={href}
+                  className="block text-sm transition-colors"
+                  style={{ textDecoration: "none", color: "#6B7399" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#E8E8F0"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "#6B7399"}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+
+            {/* Tools col */}
+            <div className="space-y-3">
+              <p className="text-xs font-bold tracking-[0.15em] uppercase" style={{ color: "#4A5280" }}>AI Tools</p>
+              {[
+                { label: "4x Upscale",          href: "/tools/upscale" },
+                { label: "Remove Background",    href: "/tools/background" },
+                { label: "AI Relight",           href: "/tools/relight" },
+                { label: "Lip Sync",             href: "/tools/lipsync" },
+                { label: "Face Swap",            href: "/tools/faceswap" },
+                { label: "AI Voiceover",         href: "/tools/voiceover" },
+                { label: "Voice Clone",          href: "/tools/voice-clone" },
+                { label: "Inpaint",              href: "/tools/inpaint" },
+              ].map(({ label, href }) => (
+                <Link key={label} href={href}
+                  className="block text-sm transition-colors"
+                  style={{ textDecoration: "none", color: "#6B7399" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#E8E8F0"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "#6B7399"}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+
+            {/* Company col */}
+            <div className="space-y-3">
+              <p className="text-xs font-bold tracking-[0.15em] uppercase" style={{ color: "#4A5280" }}>Company</p>
+              {[
+                { label: "Contact Us",       href: "mailto:hello@buruai.elmorilx.com" },
+                { label: "Privacy Policy",   href: "/privacy" },
+                { label: "Terms of Service", href: "/terms" },
+              ].map(({ label, href }) => (
+                <Link key={label} href={href}
+                  className="block text-sm transition-colors"
+                  style={{ textDecoration: "none", color: "#6B7399" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#E8E8F0"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "#6B7399"}>
+                  {label}
+                </Link>
+              ))}
+              <div className="pt-3">
+                <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full"
+                  style={{ background: "rgba(106,76,255,.12)", color: "#A88FFF", border: "1px solid rgba(106,76,255,.2)" }}>
+                  50 free credits on sign up
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 text-xs"
+            style={{ color: "#2A2F4A" }}>
+            <p>
+              &copy; {new Date().getFullYear()} BuruStudio by{" "}
+              <a href="https://elmoril.com" target="_blank" rel="noopener noreferrer"
+                className="transition-colors" style={{ color: "#3A4060", textDecoration: "none" }}>
+                ELMORIL LTD
+              </a>. All rights reserved.
+            </p>
+            <div className="flex gap-5">
+              {[
+                { label: "Privacy", href: "/privacy" },
+                { label: "Terms",   href: "/terms" },
+                { label: "Pricing", href: "/pricing" },
+              ].map(({ label, href }) => (
+                <Link key={label} href={href}
+                  className="transition-colors" style={{ color: "#3A4060", textDecoration: "none" }}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }
