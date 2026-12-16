@@ -8,7 +8,7 @@ import { CREDIT_PACKS, MODELS, creditsToGBP } from "@/config";
 import RefCapture from "@/components/RefCapture";
 import { useSignInModal } from "@/context/SignInModalContext";
 import { useSession } from "next-auth/react";
-import { REEL_ITEMS } from "@/data/reel-items";
+import { REEL_ITEMS, reelCardWidth, type ReelCategory } from "@/data/reel-items";
 
 const MODES = [
   { id: "film",  label: "Film",  href: "/projects" },
@@ -295,6 +295,7 @@ export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [featureTab, setFeatureTab] = useState<string>("film");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [reelCat, setReelCat] = useState<ReelCategory | "All">("All");
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -463,63 +464,85 @@ export default function Home() {
       </section>
 
       {/* ── VIDEO REEL ─────────────────────────────────────────────────── */}
-      <div className="breakout overflow-hidden py-8" style={{ background: "#090B1A", borderTop: "1px solid #1E2140" }}>
-        <p className="text-center text-xs font-bold tracking-[0.18em] text-edge uppercase mb-5">
-          Made with BuruStudio
-        </p>
-        <div className="overflow-hidden">
-          <div
-            className="flex gap-4 w-max"
-            style={{ animation: "marquee-left 36s linear infinite" }}
-          >
-            {[...REEL_ITEMS, ...REEL_ITEMS].map((item, i) => (
-              <div
-                key={i}
-                className="relative shrink-0 rounded-xl overflow-hidden"
-                style={{ width: 220, height: 138, background: item.bg }}
+      <div className="breakout py-10" style={{ background: "#090B1A", borderTop: "1px solid #1E2140" }}>
+        {/* Header + category tabs */}
+        <div className="max-w-7xl mx-auto px-6 mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="shrink-0">
+            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase">Made with BuruStudio</p>
+            <p className="text-mist text-sm mt-0.5">Real AI-generated content — click any card to try that style</p>
+          </div>
+          <div className="sm:ml-auto flex flex-wrap gap-1.5">
+            {(["All", "Film", "Portrait", "Product", "Creative", "Image"] as const).map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setReelCat(cat)}
+                className="px-3 py-1 rounded-full text-xs font-semibold transition-all"
+                style={reelCat === cat ? {
+                  background: "linear-gradient(100deg, #6A4CFF, #2F6BFF)",
+                  color: "#fff",
+                } : {
+                  background: "rgba(106,76,255,.08)",
+                  border: "1px solid rgba(106,76,255,.2)",
+                  color: "#4A5280",
+                }}
               >
-                {item.src.match(/\.(mp4|webm|mov)$/i) ? (
-                  <video
-                    src={item.src}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                ) : item.src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.src}
-                    alt={item.label}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="absolute inset-0 overflow-hidden">
-                    <div
-                      className="absolute left-0 right-0 h-0.5 opacity-30"
-                      style={{
-                        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent)",
-                        animation: "scan-line 2.8s linear infinite",
-                        animationDelay: `${(i % 8) * 0.35}s`,
-                      }}
-                    />
-                  </div>
-                )}
-                {/* Bottom label */}
-                <div
-                  className="absolute bottom-0 left-0 right-0 px-3 py-2"
-                  style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), transparent)" }}
-                >
-                  <p className="text-white text-[11px] font-semibold leading-tight truncate">{item.label}</p>
-                  <p className="text-[10px] leading-tight" style={{ color: "rgba(255,255,255,0.5)" }}>{item.model}</p>
-                </div>
-                {/* Recording dot */}
-                <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-red-500"
-                  style={{ animation: "v-blink 1.8s step-start infinite", animationDelay: `${(i % 5) * 0.4}s` }} />
-              </div>
+                {cat}
+              </button>
             ))}
           </div>
+        </div>
+
+        {/* Cards — horizontal scroll, aspect-aware widths */}
+        <div
+          className="flex gap-4 overflow-x-auto px-6"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {REEL_ITEMS
+            .filter((item) => reelCat === "All" || item.category === reelCat)
+            .map((item, i) => {
+              const h = 280;
+              const w = reelCardWidth(item.aspect, h);
+              return (
+                <div
+                  key={i}
+                  className="relative shrink-0 rounded-2xl overflow-hidden group cursor-pointer"
+                  style={{ width: w, height: h, background: item.bg }}
+                  onClick={() => router.push(`/studio?prompt=${encodeURIComponent(item.prompt)}`)}
+                >
+                  {item.src.match(/\.(mp4|webm|mov)$/i) ? (
+                    <video src={item.src} autoPlay muted loop playsInline
+                      className="absolute inset-0 w-full h-full object-cover" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.src} alt={item.label}
+                      className="absolute inset-0 w-full h-full object-cover" />
+                  )}
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 50%)" }} />
+                  {/* Category chip */}
+                  <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                    style={{ background: "rgba(106,76,255,.75)", color: "#fff", backdropFilter: "blur(4px)" }}>
+                    {item.category}
+                  </div>
+                  {/* Recording dot */}
+                  <div className="absolute top-3 right-3 w-2 h-2 rounded-full bg-red-500"
+                    style={{ animation: "v-blink 1.8s step-start infinite", animationDelay: `${(i % 5) * 0.4}s` }} />
+                  {/* Bottom label */}
+                  <div className="absolute bottom-0 left-0 right-0 px-4 py-3">
+                    <p className="text-white text-sm font-semibold leading-tight truncate">{item.label}</p>
+                    <p className="text-xs leading-tight mt-0.5" style={{ color: "rgba(255,255,255,0.5)" }}>{item.model}</p>
+                  </div>
+                  {/* Try style button */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="px-4 py-2 rounded-full text-xs font-bold text-white"
+                      style={{ background: "rgba(106,76,255,.85)", backdropFilter: "blur(6px)" }}>
+                      Try this style →
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
         </div>
       </div>
 
