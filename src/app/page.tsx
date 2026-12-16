@@ -870,42 +870,53 @@ export default function Home() {
       </section>
 
       {/* ── TESTIMONIALS ───────────────────────────────────────────────── */}
-      <section className="py-20 px-6" style={{ borderTop: "1px solid #1E2140" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Creators</p>
-            <h2 className="font-display font-bold tracking-tight"
-              style={{ fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff" }}>
-              Loved by Creators<br />Worldwide
-            </h2>
-            <p className="text-mist mt-4 max-w-xl mx-auto text-base">
-              Solo creators and global brand teams ship from BURUStudio every day.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TESTIMONIALS.map((t, i) => (
-              <div key={i} className="v-card p-6 flex flex-col gap-4"
-                style={{ borderLeft: `3px solid ${t.color}50` }}>
-                <div className="flex gap-1">
-                  {[0,1,2,3,4].map(s => (
-                    <span key={s} className="text-sm" style={{ color: t.color }}>&#9733;</span>
-                  ))}
-                </div>
-                <p className="text-sm text-mist leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
-                <div className="flex items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,.05)" }}>
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-                    style={{ background: `${t.color}18`, color: t.color, border: `1px solid ${t.color}35` }}>
-                    {t.initials}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</p>
-                    <p className="text-xs text-edge">{t.role} &middot; {t.location}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section className="py-20 overflow-hidden" style={{ borderTop: "1px solid #1E2140" }}>
+        <div className="text-center mb-14 px-6">
+          <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Creators</p>
+          <h2 className="font-display font-bold tracking-tight"
+            style={{ fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff" }}>
+            Loved by Creators<br />Worldwide
+          </h2>
+          <p className="text-mist mt-4 max-w-xl mx-auto text-base">
+            Solo creators and global brand teams ship from BURUStudio every day.
+          </p>
         </div>
+
+        {[
+          { items: TESTIMONIALS.slice(0, 3), dir: "left",  speed: 36 },
+          { items: TESTIMONIALS.slice(3),    dir: "right", speed: 42 },
+        ].map(({ items, dir, speed }, ri) => (
+          <div key={ri} className="relative mb-4 last:mb-0"
+            style={{
+              maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+            }}>
+            <div className="flex gap-4 w-max"
+              style={{ animation: `marquee-${dir} ${speed}s linear infinite`, willChange: "transform" }}>
+              {[...items, ...items, ...items].map((t, i) => (
+                <div key={i} className="v-card p-6 flex flex-col gap-4 shrink-0"
+                  style={{ width: 380, borderLeft: `3px solid ${t.color}50` }}>
+                  <div className="flex gap-1">
+                    {[0,1,2,3,4].map(s => (
+                      <span key={s} className="text-sm" style={{ color: t.color }}>&#9733;</span>
+                    ))}
+                  </div>
+                  <p className="text-sm text-mist leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
+                  <div className="flex items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,.05)" }}>
+                    <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                      style={{ background: `${t.color}18`, color: t.color, border: `1px solid ${t.color}35` }}>
+                      {t.initials}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</p>
+                      <p className="text-xs text-edge">{t.role} &middot; {t.location}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
