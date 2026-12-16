@@ -237,6 +237,14 @@
   animation: gradient-shift 5s ease infinite;
 }
 
+@keyframes hero-scroll-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes hero-scroll-down {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
 @keyframes marquee-left {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }

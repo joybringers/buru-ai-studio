@@ -350,6 +350,39 @@ export default function Home() {
         {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
           style={{ background: "linear-gradient(to top, #090B1A, transparent)" }} />
+
+        {/* ── FLOATING SIDE CARDS (xl+ only) ──────────────────────────── */}
+        {[
+          { side: "left",  indices: [1,3,8,11,15,23],  dir: "up",   dur: 32, pos: "left-3 2xl:left-8"  },
+          { side: "right", indices: [9,4,13,17,21,19], dir: "down", dur: 26, pos: "right-3 2xl:right-8" },
+        ].map(({ side, indices, dir, dur, pos }) => (
+          <div key={side}
+            className={`hidden xl:block absolute ${pos} top-0 bottom-0 overflow-hidden pointer-events-none z-0`}
+            style={{ width: 210, maskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)" }}>
+            <div style={{ animation: `hero-scroll-${dir} ${dur}s linear infinite` }}>
+              {[...indices, ...indices].map((idx, i) => {
+                const item = REEL_ITEMS[idx];
+                const isVid = /\.(mp4|webm|mov)$/i.test(item.src);
+                return (
+                  <div key={i} className="rounded-2xl overflow-hidden relative mb-3"
+                    style={{ aspectRatio: "4/3", background: item.bg }}>
+                    {isVid ? (
+                      <video src={item.src} autoPlay muted loop playsInline
+                        className="absolute inset-0 w-full h-full object-cover" />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.src} alt={item.label}
+                        className="absolute inset-0 w-full h-full object-cover" />
+                    )}
+                    <div className="absolute inset-0"
+                      style={{ background: "linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 55%)" }} />
+                    <p className="absolute bottom-2 left-2.5 right-2.5 text-white text-[9px] font-semibold truncate">{item.label}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* ── VIDEO REEL ─────────────────────────────────────────────────── */}
