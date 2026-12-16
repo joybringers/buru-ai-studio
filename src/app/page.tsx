@@ -140,6 +140,18 @@ const FAQ_ITEMS = [
   },
 ];
 
+// Add your own AI-generated video src URLs here to populate the reel
+const REEL_ITEMS = [
+  { label: "Luxury Product Ad",    model: "Kling Pro 2.0",  src: "", bg: "linear-gradient(135deg, #1a0533 0%, #4f1d96 50%, #6A4CFF 100%)" },
+  { label: "Golden Hour Portrait", model: "FLUX 1.1 Pro",   src: "", bg: "linear-gradient(135deg, #1c1917 0%, #92400e 50%, #ca8a04 100%)" },
+  { label: "Music Video Scene",    model: "Kling v1.6",     src: "", bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2F6BFF 100%)" },
+  { label: "Brand Story Film",     model: "AI Director",    src: "", bg: "linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0d9488 100%)" },
+  { label: "Portrait Relight",     model: "AI Relight",     src: "", bg: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #818cf8 100%)" },
+  { label: "Sci-fi Trailer",       model: "Kling Pro 2.0",  src: "", bg: "linear-gradient(135deg, #030712 0%, #1e3a8a 50%, #38bdf8 100%)" },
+  { label: "Voice Clone Lip Sync", model: "Lip Sync AI",    src: "", bg: "linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #A88FFF 100%)" },
+  { label: "Background Remove",    model: "Remove BG",      src: "", bg: "linear-gradient(135deg, #0c0a1a 0%, #312e81 50%, #4f46e5 100%)" },
+] as const;
+
 const MARQUEE_ROW_1 = [
   "Kling Pro 2.0", "FLUX 1.1 Pro", "Ideogram 2.0", "Stable Video",
   "Kokoro TTS", "Stable Audio", "Face Swap Pro", "4× AI Upscale",
@@ -438,6 +450,61 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
           style={{ background: "linear-gradient(to top, #090B1A, transparent)" }} />
       </section>
+
+      {/* ── VIDEO REEL ─────────────────────────────────────────────────── */}
+      <div className="breakout overflow-hidden py-8" style={{ background: "#090B1A", borderTop: "1px solid #1E2140" }}>
+        <p className="text-center text-xs font-bold tracking-[0.18em] text-edge uppercase mb-5">
+          Made with BuruStudio
+        </p>
+        <div className="overflow-hidden">
+          <div
+            className="flex gap-4 w-max"
+            style={{ animation: "marquee-left 36s linear infinite" }}
+          >
+            {[...REEL_ITEMS, ...REEL_ITEMS].map((item, i) => (
+              <div
+                key={i}
+                className="relative shrink-0 rounded-xl overflow-hidden"
+                style={{ width: 220, height: 138, background: item.bg }}
+              >
+                {item.src ? (
+                  <video
+                    src={item.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  /* Animated scan-line placeholder until real video is added */
+                  <div className="absolute inset-0 overflow-hidden">
+                    <div
+                      className="absolute left-0 right-0 h-0.5 opacity-30"
+                      style={{
+                        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent)",
+                        animation: "scan-line 2.8s linear infinite",
+                        animationDelay: `${(i % 8) * 0.35}s`,
+                      }}
+                    />
+                  </div>
+                )}
+                {/* Bottom label */}
+                <div
+                  className="absolute bottom-0 left-0 right-0 px-3 py-2"
+                  style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), transparent)" }}
+                >
+                  <p className="text-white text-[11px] font-semibold leading-tight truncate">{item.label}</p>
+                  <p className="text-[10px] leading-tight" style={{ color: "rgba(255,255,255,0.5)" }}>{item.model}</p>
+                </div>
+                {/* Recording dot */}
+                <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-red-500"
+                  style={{ animation: "v-blink 1.8s step-start infinite", animationDelay: `${(i % 5) * 0.4}s` }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* ── SOCIAL PROOF STRIP ─────────────────────────────────────────── */}
       <div className="breakout py-6 px-4" style={{ borderTop: "1px solid #1E2140", background: "#090B1A" }}>
