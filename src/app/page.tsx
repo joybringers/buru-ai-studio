@@ -104,6 +104,8 @@ const FEATURE_TABS = [
   },
 ] as const;
 
+const FAQ_COLORS = ["#A88FFF", "#2BE4FF", "#7FFF6B", "#FFD447", "#FF9BFF", "#FF7B6B"];
+
 const FAQ_ITEMS = [
   {
     q: "How does the credit system work?",
@@ -128,6 +130,30 @@ const FAQ_ITEMS = [
   {
     q: "Can I pay in Nigerian Naira?",
     a: "Yes — select Paystack at checkout to pay in NGN with any Nigerian debit or credit card. Credits are added to your account instantly after payment.",
+  },
+  {
+    q: "How do I sign in?",
+    a: "We use passwordless sign-in — enter your email and we send you a magic link. No password to remember, no data to leak. Works in any browser, on any device.",
+  },
+  {
+    q: "What file formats can I download?",
+    a: "Videos export as MP4, images as JPG or PNG (with optional transparent background), and audio as MP3. All files are yours to use immediately — no watermark on paid plans.",
+  },
+  {
+    q: "How long does generation take?",
+    a: "Image generation is typically 5–20 seconds. Standard video (5s) takes 20–60 seconds. Pro video (10s) up to 2 minutes. Voice and audio are usually under 10 seconds.",
+  },
+  {
+    q: "What if a generation fails?",
+    a: "If a generation fails or produces an error, your credits are automatically refunded in full. You will never be charged for a failed output.",
+  },
+  {
+    q: "Can I use my own images or footage as input?",
+    a: "Yes. Image-to-Video, Inpaint, Remove Background, Relight, Upscale, and Face Swap all accept your own uploaded images. Lip Sync accepts any video file you provide.",
+  },
+  {
+    q: "Is there an API for developers?",
+    a: "An API is on the roadmap. If you need programmatic access for your studio or workflow, contact us and we can discuss early access options.",
   },
 ];
 
@@ -792,40 +818,51 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
-      <section className="py-16 px-6" style={{ borderTop: "1px solid #1E2140" }}>
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
+      <section className="py-20 px-6" style={{ borderTop: "1px solid #1E2140" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
             <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">FAQ</p>
-            <h2 className="font-display font-bold text-white-hot tracking-tight"
-              style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>
+            <h2 className="font-display font-bold tracking-tight"
+              style={{
+                fontSize: "clamp(2rem, 5vw, 3rem)",
+                background: "linear-gradient(135deg, #A88FFF 0%, #2BE4FF 60%, #7FFF6B 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}>
               Common questions
             </h2>
           </div>
-          <div className="space-y-2">
-            {FAQ_ITEMS.map((item, i) => (
-              <div key={i} className="v-card overflow-hidden"
-                style={{ padding: 0, border: openFaq === i ? "1px solid rgba(106,76,255,.4)" : undefined }}>
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 text-left px-5 py-4"
-                >
-                  <span className="text-sm font-medium text-white-hot">{item.q}</span>
-                  <span className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all"
-                    style={{
-                      background: openFaq === i ? "rgba(106,76,255,.2)" : "rgba(255,255,255,.04)",
-                      color: openFaq === i ? "#A88FFF" : "#4A5280",
-                      transform: openFaq === i ? "rotate(45deg)" : "none",
-                    }}>
-                    +
-                  </span>
-                </button>
-                {openFaq === i && (
-                  <div className="px-5 pb-4">
-                    <p className="text-sm text-mist leading-relaxed">{item.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {FAQ_ITEMS.map((item, i) => {
+              const accent = FAQ_COLORS[i % FAQ_COLORS.length];
+              const isOpen = openFaq === i;
+              return (
+                <div key={i} className="v-card overflow-hidden"
+                  style={{ padding: 0, border: isOpen ? `1px solid ${accent}40` : undefined }}>
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
+                  >
+                    <span className="text-base font-semibold leading-snug"
+                      style={{ color: isOpen ? accent : "#E8E8F0" }}>{item.q}</span>
+                    <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all text-sm font-bold"
+                      style={{
+                        background: isOpen ? `${accent}20` : "rgba(255,255,255,.04)",
+                        color: isOpen ? accent : "#4A5280",
+                        transform: isOpen ? "rotate(45deg)" : "none",
+                      }}>
+                      +
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5">
+                      <p className="text-sm text-mist leading-relaxed">{item.a}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
