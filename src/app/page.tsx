@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { CREDIT_PACKS, MODELS, creditsToGBP } from "@/config";
 import RefCapture from "@/components/RefCapture";
 import BuruLogo from "@/components/BuruLogo";
+import LazyVideo from "@/components/LazyVideo";
 import { useSignInModal } from "@/context/SignInModalContext";
 import { useSession } from "next-auth/react";
 import { REEL_ITEMS, reelCardWidth, type ReelCategory } from "@/data/reel-items";
@@ -425,12 +426,12 @@ export default function Home() {
               <div key={i} className="relative shrink-0 rounded-lg overflow-hidden"
                 style={{ width: 160, height: 100, background: item.bg, opacity: 0.65 }}>
                 {item.src.match(/\.(mp4|webm|mov)$/i) ? (
-                  <video src={item.src} autoPlay muted loop playsInline
+                  <LazyVideo src={item.src} autoPlay muted loop playsInline
                     className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={item.src} alt={item.label}
-                    className="absolute inset-0 w-full h-full object-cover" />
+                    className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                 )}
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(9,11,26,.55), transparent)" }} />
                 <p className="absolute bottom-1.5 left-2 right-2 text-white text-[9px] font-medium truncate">{item.label}</p>
@@ -459,12 +460,12 @@ export default function Home() {
                   <div key={i} className="rounded-2xl overflow-hidden relative mb-3"
                     style={{ aspectRatio: "4/3", background: item.bg }}>
                     {isVid ? (
-                      <video src={item.src} autoPlay muted loop playsInline
+                      <LazyVideo src={item.src} autoPlay muted loop playsInline
                         className="absolute inset-0 w-full h-full object-cover" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={item.src} alt={item.label}
-                        className="absolute inset-0 w-full h-full object-cover" />
+                        className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                     )}
                     <div className="absolute inset-0"
                       style={{ background: "linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 55%)" }} />
@@ -524,12 +525,12 @@ export default function Home() {
                   onClick={() => router.push(`/studio?prompt=${encodeURIComponent(item.prompt)}`)}
                 >
                   {item.src.match(/\.(mp4|webm|mov)$/i) ? (
-                    <video src={item.src} autoPlay muted loop playsInline
+                    <LazyVideo src={item.src} autoPlay muted loop playsInline
                       className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.src} alt={item.label}
-                      className="absolute inset-0 w-full h-full object-cover" />
+                      className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                   )}
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
@@ -647,7 +648,7 @@ export default function Home() {
                 onClick={() => router.push(`/studio?prompt=${encodeURIComponent(item.prompt)}`)}
               >
                 {item.src.match(/\.(mp4|webm|mov)$/i) ? (
-                  <video
+                  <LazyVideo
                     src={item.src}
                     autoPlay muted loop playsInline
                     className="absolute inset-0 w-full h-full object-cover"
@@ -721,11 +722,10 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Tab content */}
-          {FEATURE_TABS.map((tab) => (
+          {/* Tab content — conditional render so inactive tab videos never load */}
+          {FEATURE_TABS.map((tab) => featureTab !== tab.id ? null : (
             <div
               key={tab.id}
-              style={{ display: featureTab === tab.id ? "block" : "none" }}
             >
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
                 <div>
@@ -760,7 +760,7 @@ export default function Home() {
                       {preview && (
                         <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
                           {isVid ? (
-                            <video src={preview} autoPlay muted loop playsInline
+                            <LazyVideo src={preview} autoPlay muted loop playsInline
                               className="absolute inset-0 w-full h-full object-cover" />
                           ) : (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -814,7 +814,7 @@ export default function Home() {
                   <div key={m.id} className="v-card overflow-hidden !p-0 flex flex-col">
                     {preview && (
                       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
-                        <video src={preview} autoPlay muted loop playsInline
+                        <LazyVideo src={preview} autoPlay muted loop playsInline
                           className="absolute inset-0 w-full h-full object-cover" />
                         <div className="absolute inset-0"
                           style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(13,15,32,.85) 100%)" }} />
@@ -852,12 +852,12 @@ export default function Home() {
                     {preview && (
                       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/3" }}>
                         {isVid ? (
-                          <video src={preview} autoPlay muted loop playsInline
+                          <LazyVideo src={preview} autoPlay muted loop playsInline
                             className="absolute inset-0 w-full h-full object-cover" />
                         ) : (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={preview} alt={m.name}
-                            className="absolute inset-0 w-full h-full object-cover" />
+                            className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                         )}
                         <div className="absolute inset-0"
                           style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(13,15,32,.85) 100%)" }} />
