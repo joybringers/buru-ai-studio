@@ -463,18 +463,18 @@ export default function Home() {
       </div>
 
       {/* ── SHOWCASE GRID ──────────────────────────────────────────────── */}
-      <section className="pt-20 pb-10 px-4 md:px-6">
-        <div>
-          <div className="text-center mb-10">
-            <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Showcase</p>
-            <h2 className="font-display font-bold text-white-hot tracking-tight"
-              style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>
-              See what creators make
-            </h2>
-          </div>
+      <section className="pt-20 pb-10">
+        <div className="text-center mb-10 px-4">
+          <p className="text-xs font-bold tracking-[0.18em] text-edge uppercase mb-3">Showcase</p>
+          <h2 className="font-display font-bold text-white-hot tracking-tight"
+            style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>
+            See what creators make
+          </h2>
+        </div>
 
+        <div>
           {/* Masonry grid — 2 cols mobile, 3 cols tablet, 4 cols desktop */}
-          <div className="columns-2 md:columns-3 xl:columns-4 gap-3">
+          <div className="columns-2 md:columns-3 xl:columns-4 gap-2 px-2">
             {REEL_ITEMS.map((item, i) => (
               <div
                 key={i}
