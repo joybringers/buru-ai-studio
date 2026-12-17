@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import SignInModal from "./SignInModal";
+import SafariBanner from "./SafariBanner";
 import { SignInModalProvider, useSignInModal } from "@/context/SignInModalContext";
 
 const MARKETING_PATHS = ["/"];
@@ -52,6 +53,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <SignInModalProvider>
         <SignInModal />
         <SignInPrompter />
+        <SafariBanner />
         <Header />
         <main className="py-8">{children}</main>
       </SignInModalProvider>
@@ -62,6 +64,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <SignInModalProvider>
       <SignInModal />
       <SignInPrompter />
+      <SafariBanner />
       <div className="flex h-screen overflow-hidden bg-black">
 
         {/* Mobile overlay */}
